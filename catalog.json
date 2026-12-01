@@ -1,0 +1,124 @@
+{
+  "$schema": "./schema/catalog.schema.json",
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "items": [
+    {
+      "id": "oc-harness",
+      "kind": "plugin",
+      "name": "oc-harness",
+      "description": "OpenCode-style core tools and working instructions inside Maestro's existing Copilot sessions.",
+      "author": "Daryl Cecile",
+      "version": "1.0.0",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/25fbb768b00e694c99c802f7c3d7a520d799db5b/plugins/oc-harness",
+      "license": "MIT",
+      "tags": ["tools", "coding", "opencode"],
+      "source": {
+        "repository": "https://github.com/darylcecile/maestro-marketplace",
+        "path": "plugins/oc-harness",
+        "revision": "25fbb768b00e694c99c802f7c3d7a520d799db5b"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["skills", "maestro-tools"],
+        "unsupported": ["OpenCode runtime and services"],
+        "summary": "Assign to a Maestro agent to activate core coding tools within its existing Copilot session and permission/sandbox boundaries. Other Agent Plugins clients can load the portable skill; executable tools require Maestro's host adapter."
+      }
+    },
+    {
+      "id": "anthropic-frontend-design",
+      "kind": "skill",
+      "name": "Frontend design",
+      "description": "Anthropic's production-grade frontend design guidance, including typography, visual direction, layout and implementation detail.",
+      "author": "Anthropic",
+      "homepage": "https://github.com/anthropics/skills/tree/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/frontend-design",
+      "license": "Apache-2.0",
+      "tags": ["design", "frontend", "ui"],
+      "source": {
+        "repository": "https://github.com/anthropics/skills",
+        "path": "skills/frontend-design",
+        "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+      },
+      "audits": [
+        {
+          "provider": "Snyk via skills.sh",
+          "reportUrl": "https://skills.sh/anthropics/skills/frontend-design/security/snyk",
+          "status": "pass",
+          "summary": "The published report says Pass, LOW risk, with no issues detected. Its assessed source revision is not published; applicability to this pinned package is unknown.",
+          "assessedAt": "2026-09-15"
+        }
+      ],
+      "compatibility": {
+        "supported": ["skills"],
+        "unsupported": [],
+        "summary": "Install to add the skill to Maestro's library, then explicitly grant it to an agent."
+      }
+    },
+    {
+      "id": "vercel-react-best-practices",
+      "kind": "skill",
+      "name": "React best practices",
+      "description": "Vercel's React and Next.js performance guidance with the full rule library and compiled reference document.",
+      "author": "Vercel",
+      "version": "1.0.0",
+      "homepage": "https://github.com/vercel-labs/agent-skills/tree/5a37a6329fbad3666c3207392a6a7c0110e92efb/skills/react-best-practices",
+      "license": "MIT",
+      "tags": ["react", "nextjs", "performance"],
+      "source": {
+        "repository": "https://github.com/vercel-labs/agent-skills",
+        "path": "skills/react-best-practices",
+        "revision": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["skills"],
+        "unsupported": [],
+        "summary": "Includes SKILL.md, all rule files and the upstream AGENTS.md reference. Grant vercel-react-best-practices to an agent after installation."
+      }
+    },
+    {
+      "id": "anthropic-frontend-design-plugin",
+      "kind": "plugin",
+      "name": "Frontend design plugin",
+      "description": "Anthropic's official frontend-design plugin, packaged with its design skill and upstream licenses.",
+      "author": "Anthropic",
+      "version": "1.1.1",
+      "homepage": "https://github.com/anthropics/claude-plugins-official/tree/d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938/plugins/frontend-design",
+      "license": "Apache-2.0",
+      "tags": ["design", "frontend", "plugin"],
+      "source": {
+        "repository": "https://github.com/anthropics/claude-plugins-official",
+        "path": "plugins/frontend-design",
+        "revision": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["skills"],
+        "unsupported": [],
+        "summary": "Compatible legacy Copilot plugin layout. Its frontend-design skill is available only to agents assigned this plugin. Installation alone does not activate it."
+      }
+    },
+    {
+      "id": "exa",
+      "kind": "plugin",
+      "name": "Exa search",
+      "description": "Exa's portable Agent Plugin with search guidance and its hosted HTTPS MCP server.",
+      "author": "Exa",
+      "version": "3.5.1",
+      "homepage": "https://docs.exa.ai/reference/exa-mcp",
+      "license": "MIT",
+      "tags": ["search", "research", "mcp"],
+      "source": {
+        "repository": "https://github.com/exa-labs/exa-mcp-server",
+        "path": "",
+        "revision": "dc5119ddb8b2362c7d10d5c9e31a95e2d7cdd8a5"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["skills", "read-only-remote-mcp"],
+        "unsupported": ["stateful remote agent_run workflows"],
+        "summary": "Assign to an agent to expose its skills. Remote HTTPS tools require read-only annotations, agent read/network permissions and sandbox network access; service authentication or limits may also apply. Stateful agent_run workflows are not admitted. Installation does not prove a live service connection."
+      }
+    }
+  ]
+}

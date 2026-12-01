@@ -1,0 +1,48 @@
+{
+  "name": "maestro-marketplace",
+  "owner": { "name": "darylcecile" },
+  "metadata": {
+    "description": "Curated agent plugins for Maestro and GitHub Copilot.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "oc-harness",
+      "description": "Portable coding instructions plus core tools for the Maestro host.",
+      "version": "1.0.0",
+      "author": { "name": "Daryl Cecile" },
+      "license": "MIT",
+      "source": {
+        "source": "github",
+        "repo": "darylcecile/maestro-marketplace",
+        "sha": "25fbb768b00e694c99c802f7c3d7a520d799db5b",
+        "path": "plugins/oc-harness"
+      }
+    },
+    {
+      "name": "frontend-design",
+      "description": "Anthropic's official frontend-design plugin and skill.",
+      "version": "1.1.1",
+      "author": { "name": "Anthropic" },
+      "license": "Apache-2.0",
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official",
+        "sha": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938",
+        "path": "plugins/frontend-design"
+      }
+    },
+    {
+      "name": "exa",
+      "description": "Exa web search and research tools over hosted MCP.",
+      "version": "3.5.1",
+      "author": { "name": "Exa" },
+      "license": "MIT",
+      "source": {
+        "source": "github",
+        "repo": "exa-labs/exa-mcp-server",
+        "sha": "dc5119ddb8b2362c7d10d5c9e31a95e2d7cdd8a5"
+      }
+    }
+  ]
+}
