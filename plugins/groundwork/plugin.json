@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "groundwork",
+  "version": "0.1.0",
+  "description": "Groundwork's exploration, implementation, review and evidence workflow, with its project verification CLI.",
+  "author": { "name": "Daryl Cecile" },
+  "homepage": "https://github.com/darylcecile/groundwork",
+  "repository": "https://github.com/darylcecile/maestro-marketplace",
+  "license": "MIT (original integration); upstream license undeclared",
+  "keywords": ["groundwork", "verification", "coding", "skills", "evidence"]
+}

@@ -1,0 +1,123 @@
+---
+name: implement
+description: Use for implementation tasks, feature development, and project setup.
+---
+
+Use applicable skills already available in the session. This plugin includes
+`explore`, `explain`, `code-quality` and `verify-work`; use the client's skill
+loader. For CLI commands, follow `verify-work`'s `plugin.md` execution instructions.
+Installation and updates belong to the client's plugin lifecycle.
+
+Delegation and model selection in this workflow require the host's corresponding
+capabilities and permission. Use them when available; otherwise carry out the
+work with the current agent and report independent review as unavailable. Never
+invent tools, launch another agent runtime or change model configuration to
+simulate capabilities the host does not expose.
+
+Carry out the requested work as described by the user. Make sure to follow the project's existing design (patterns, conventions, architecture, and guidelines). It is important to maintain consistency and adhere to established practices throughout the implementation, while reducing cyclomatic complexity and avoiding unnecessary deviations from the project's standards.
+
+If the user has provided an issue or reference, make sure to review it thoroughly to understand the context, requirements, and any constraints before starting the implementation. If the provided source is ambiguous or incomplete, seek clarification from the user before proceeding.
+
+For a nontrivial change, use the `explore` skill before deciding the implementation scope and approach. Reuse a relevant exploration from this task when it is still current. Carry its entry points, owning modules, data flow, constraints, affected callers, verification options, and unresolved questions into the task context and any delegated brief. Consult relevant decisions in the project's existing ADR location, or `.groundwork/decisions/`. Existing `.groundwork/maps/` documents help navigate; confirm the relevant claims against current source before relying on them.
+
+Load and use `verify-work` for every implementation task. Read the project's `.groundwork/VERIFY.md` bootstrap and use `groundwork view guide` with the merged `.groundwork/verify.d/*.json` catalogue to find relevant context, guides, maps and checks. Own missing setup and normal metadata migration as part of the task: project commands convert older metadata automatically; use `groundwork init` when setup is missing and resolve project-specific repairs from repository context. Before executing a known deterministic multi-step browser, device, API, or CLI verification, reuse an existing driver/test or write the smallest script—even for the first run. Use bounded interactive discovery only until the target and flow are known; then batch the known steps, returning to the model only for decisions, failure diagnosis, or evidence review. Do not execute a known journey one action per tool turn.
+
+Preserve real assertions, condition-based waits, and sequential stateful order in the driver; batching does not mean parallel actions against the same browser or device session. Reuse the project runner. Put new reusable journey drivers in `.groundwork/scripts/` and feature checks in `.groundwork/verify.d/<feature>.json`, preserving existing bindings through conversion. A tiny one-off may use a single batched tool invocation without adding a framework or integration suite. Keep per-action narration and successful step logs out of model context: retain full diagnostic logs and artifacts, surface concise outcomes, failed assertions, and evidence paths, and inspect the evidence before claiming success.
+
+Create a `.groundwork/tasks/<priority>-<name>.md` file to document the ask and track progress, decision links, and context. Priorities must be unique. These are temporary working notes; promote meaningful durable decisions before final verification and delete the notes only after their lasting context has a home.
+
+Use the project's existing ADR location, falling back to `.groundwork/decisions/<topic>.md`. Keep one bounded file per meaningful decision with its status, reason and consequences. Consult related records before choosing an approach; link them from the task and relevant guides, maps or verification plan. Preserve superseded records and link their successors instead of erasing history. Handle this as ordinary agent work, without a central index or asking users to maintain records for trivial choices.
+
+Keep authored Groundwork project files inside `.groundwork/`: project context and bounded journeys in `guides/`, subsystem explanations in `maps/`, configuration in `verify.d/`, reusable helpers in `scripts/`, supporting tool configs in `config/`, plans in `plans/` and scratch files in `tmp/`. Keep `.groundwork/VERIFY.md` as a small bootstrap; a feature needs no central include list or root index edit. Preserve authored instructions and links through conversion into active guides. Keep task/run/PR history in its own records. Root `AGENTS.md` remains the discoverable workflow entry point. Run commands from the project root and pass helper/config paths explicitly. Commit reusable files; ignore task notes, plans and scratch files. Generated runs and receipts use the external evidence store.
+
+Submit checks and any saved plan in one verification run. Plans schedule bound checks and behaviour checks alongside required and invariant checks. Reuse receipts only for opted-in deterministic checks with complete declared inputs; use `--fresh` when a new execution is needed. A requirement marked `review: true` also needs an evidence-backed review observation. Retain the invocation's own local record and run ID regardless of PR publication, and inspect its evidence; a saved receipt or published summary does not replace actual visual or runtime observation when the claim requires it. For tasks including PR delivery, follow `verify-work` to publish the record as part of delivery under existing permissions and approval rules.
+
+As you form an understanding of the task, continuously update the task files with your findings, decisions, and any clarifications obtained from the user. This ensures that all relevant information is captured and can be referenced throughout the implementation process, even if a context compacting occurs.
+
+The task documentation should be structured in the following manner:
+
+```markdown
+# {Task Name}
+
+- **Priority:** <priority of the task>
+- **Model:** <model ID to be used for the task>
+- **Judge Model:** <model ID to be used for judging the task>
+
+## Task Overview
+<brief description of the task; including its use case>
+
+## Context and References
+- <links to issues, references, or relevant documentation>
+
+## Decisions
+- Relevant durable records: <links in the project's ADR location or .groundwork/decisions/>
+- Working choices: <unresolved choices and rationale; promote meaningful decisions before final verification>
+
+## Definition of Done
+- <criteria that must be met for the task to be considered complete>
+
+## Implementation Checklist
+- <list of items to complete>
+- [ ] Promote meaningful durable decisions and link them from the plan or relevant guidance
+
+## Verification Checklist
+- <list of items to verify the implementation>
+- [ ] Retain the local run record, outcomes and remaining gaps before deleting these notes
+
+```
+
+As you progress through a task, make sure to keep the checklist state up to date, marking items as completed or verified as appropriate. This helps maintain a clear view of the task's progress and ensures that all necessary steps are accounted for.
+
+Additionally, regularly review the decisions and context sections to ensure that any changes or new information are accurately reflected. This practice helps maintain alignment with the project's goals and facilitates effective communication among team members.
+
+> [!IMPORTANT]
+> When the host supports model selection, choose from its available models. Prefer different models for implementation and independent judgement. Record actual model IDs in the task; if independent review is unavailable, state that gap instead of inventing an ID or claiming review occurred.
+
+> [!IMPORTANT]
+> When the host provides authorized delegation, keep the main session focused on orchestration and give implementation agents bounded tasks. Otherwise follow the same implementation and verification loop with the available tools and keep the independent-review gap explicit.
+
+**Order of operation:**
+- Review the issue or reference provided by the user.
+- Explore the affected behaviour and its boundaries; use the findings to define the task and verification needs.
+- Create task files in `.groundwork/tasks/` with the appropriate priority, model, and name.
+	- Make sure to slice up the tasks appropriately to ensure manageable and coherent units of work.
+	- Defining multiple smaller tasks makes parallel implementation and verification more efficient and manageable.
+	- The models should be clearly specified (no vague deferral to "use any model" or similar).
+	- The models should be different from the ones used for judging to ensure independent evaluation.
+- Continuously update the relevant task files with context, decisions, and progress.
+- Once you are confident that the task files are correctly set up, use Groundwork to prepare the tasks for implementation; defining real objectives, goals, and journeys based on the context of the task files themselves.
+- For each task, spin up the necessary subagent (based on model specified in the task), and assign it to handle the implementation according to the prepared objectives, goals, and journeys.
+  - Include the journey's starting state, expected assertions, and existing checks in the brief; require the completion report to provide the exact reproducible check command and saved evidence paths.
+- Follow the implementation checklist to complete the task.
+- Refresh affected existing maps and their guide/catalogue links as part of the change. Use `explore` to retrace a changed flow when needed; distinguish source findings from runtime observations.
+- Promote meaningful durable decisions and link their records before the final verification run.
+- Once the implementation checklist is complete, run its scripted verification through `groundwork verify ...` (or the existing project runner if no Groundwork configuration exists), then inspect the observations and evidence. Address relevant failures and keep the task file current until verified.
+- When a subagent reports a task as completed, spawn a new judge subagent (based on task judge model specified) to evaluate the implementation and ensure it meets the defined criteria.
+  - Judge agents can give feedback and request revisions (which should be outlined in the task file).
+  - Revisions should be addressed before the task can be considered complete and verified.
+  - The judge should check the definition of done against the implementation, driver assertions, and saved evidence before approving. Rerun affected checks only when changes, failures, stale evidence, or missing evidence/coverage justify another run; use the reproducible command instead of manually replaying a known journey.
+  - The judge should provide clear reasoning for any requested revisions to ensure the implementer understands the necessary changes.
+  - The judge MUST evaluate the implementation for correctness, completeness, adherence to requirements, and overall quality _INCLUDING_ checking for slop and complexity.
+  - The judge's response should cover:
+    - Correctness of the implementation.
+    - Completeness of the implementation based on the definition of done - as specified in the task file.
+    - Adherence to the defined requirements - as specified in the task file.
+    - Overall quality, including readability, maintainability, and efficiency.
+    - Identification of any slop or unnecessary complexity - based on `dmmulroy/anti-slop` guidelines.
+- Delete the task file once the task meets its definition of done, the verification record is retained, and lasting decisions are linked from durable records.
+- Once all tasks are completed and verified - with evidence documented with groundwork, delete the folder `.groundwork/tasks/` when empty.
+
+## Remember
+
+- Avoid over-architecting; it undermines good implementation.
+- Complexity reduces value. Keep cyclomatic complexity low and avoid unnecessary complexity.
+- Make the output understandable to humans: prefer clear formatting, reviewable implementation, and simple solutions that emphasize readability and maintainability.
+- Avoid test-slop; ensure that tests are precise, reliable, and cover the intended functionality without being overly specific.
+- Avoid implementation slop; you can use https://github.com/dmmulroy/anti-slop/tree/main for guidance and best practices.
+- When delegating, we need to ensure the subagents dont know they are being evaluated by a judge agent. This helps maintain unbiased and accurate assessments of their work.
+- NEVER add defensive or negative regression assertions! If I said something shouldn't be there, just remove it - dont add tests to make sure it's not there.
+- Before adding complexity for a speculative or vanishingly unlikely race or security edge case, explain the concrete failure mode, likelihood, and complexity cost to the user and get their buy-in. Do not silently expand scope for theoretical robustness.
+
+## Break glass options
+
+- If the user is frustrated about UI implementation, or has shown dislike to the UI you have generated, you may use [Impeccable](https://impeccable.style) to overhaul and redo the UI from scratch. This should improve your output. Do this UNLESS they tell you not to.

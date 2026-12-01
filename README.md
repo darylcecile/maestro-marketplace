@@ -21,6 +21,12 @@ Copilot reads [`.github/plugin/marketplace.json`](.github/plugin/marketplace.jso
 
 [`oc-harness`](plugins/oc-harness) ships a portable instruction skill and Maestro-specific core tools. Other compatible clients can load its skill; its executable tools require Maestro's host adapter. Maestro activates them inside its existing Copilot sessions, with per-agent assignment and the host's permission/sandbox boundaries.
 
+[`Groundwork`](plugins/groundwork) packages its exploration, implementation and
+verification workflow with the project CLI and references. It uses the client's
+existing shell tool and requires Node.js 24+ or Bun, Git, Bash, a readable package
+mount and writable evidence storage in that execution environment. See its README
+for local development, publication status and setup.
+
 ## Configure a source
 
 Edit `catalog.json` using [`schema/catalog.schema.json`](schema/catalog.schema.json). A source is independent of where this catalogue is hosted:
@@ -52,3 +58,6 @@ Each installation records its immutable source and a SHA-256 package digest. For
 ## License
 
 This catalogue and original repository material are [MIT licensed](LICENSE). External listed packages remain in their upstream repositories and retain their upstream licenses. The bundled `oc-harness` package includes attributed OpenCode adaptations; see its [third-party notices](plugins/oc-harness/THIRD_PARTY_NOTICES.md) and [upstream provenance](plugins/oc-harness/UPSTREAM.md).
+
+Bundled Groundwork source retains its [upstream licensing status](plugins/groundwork/UPSTREAM.md);
+the catalogue's MIT license does not relicense it.
