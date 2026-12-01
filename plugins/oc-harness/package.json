@@ -1,0 +1,9 @@
+{
+  "name": "@maestro-marketplace/oc-harness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "build": "esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2024 --outfile=io.github.darylcecile.maestro/provider.js" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

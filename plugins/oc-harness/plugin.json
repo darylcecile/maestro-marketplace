@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "oc-harness",
+  "version": "1.0.0",
+  "description": "OpenCode-style core tools and working instructions inside Maestro's Copilot runtime.",
+  "author": { "name": "Daryl Cecile" },
+  "repository": "https://github.com/darylcecile/maestro-marketplace",
+  "license": "MIT",
+  "keywords": ["coding", "tools", "opencode", "maestro"],
+  "extensions": {
+    "io.github.darylcecile.maestro": {
+      "apiVersion": 1,
+      "provider": "./io.github.darylcecile.maestro/provider.js"
+    }
+  }
+}
