@@ -7,6 +7,19 @@
   },
   "plugins": [
     {
+      "name": "groundwork",
+      "description": "Groundwork workflow skills, complete references and the project verification CLI. Requires Node.js 24+ or Bun, Git and Bash in the execution environment.",
+      "version": "0.1.0",
+      "author": { "name": "Daryl Cecile" },
+      "license": "MIT (original integration); upstream license undeclared",
+      "source": {
+        "source": "github",
+        "repo": "darylcecile/maestro-marketplace",
+        "sha": "62385beedad38977643139531a16595c783f9bc5",
+        "path": "plugins/groundwork"
+      }
+    },
+    {
       "name": "oc-harness",
       "description": "Portable coding instructions plus core tools for the Maestro host.",
       "version": "1.0.0",

@@ -1,8 +1,30 @@
 {
   "$schema": "./schema/catalog.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "updatedAt": "2026-12-01T21:38:34.091Z",
   "items": [
+    {
+      "id": "groundwork",
+      "kind": "plugin",
+      "name": "Groundwork",
+      "description": "Groundwork's exploration, implementation, review and evidence workflow, with its project verification CLI and complete references.",
+      "author": "Daryl Cecile",
+      "version": "0.1.0",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/62385beedad38977643139531a16595c783f9bc5/plugins/groundwork",
+      "license": "MIT (original integration); upstream license undeclared",
+      "tags": ["groundwork", "verification", "coding", "evidence"],
+      "source": {
+        "repository": "https://github.com/darylcecile/maestro-marketplace",
+        "path": "plugins/groundwork",
+        "revision": "62385beedad38977643139531a16595c783f9bc5"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["skills"],
+        "unsupported": ["web portal", "Tuna MCP integration", "CI agent runner", "global install/update"],
+        "summary": "Assign to an agent to load six workflow skills. The bundled CLI runs through the existing shell tool and requires Node.js 24+ or Bun, Git and Bash inside the configured sandbox, the complete package readable, and a persistent writable evidence directory. Default base sandbox lacks Node/Bun; installation does not configure runtimes or mounts. No direct plugin tools or MCP servers are registered."
+      }
+    },
     {
       "id": "oc-harness",
       "kind": "plugin",

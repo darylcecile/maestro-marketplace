@@ -15,6 +15,7 @@ copilot plugin marketplace add darylcecile/maestro-marketplace
 copilot plugin marketplace browse maestro-marketplace
 copilot plugin install oc-harness@maestro-marketplace
 copilot plugin install frontend-design@maestro-marketplace
+copilot plugin install groundwork@maestro-marketplace
 ```
 
 Copilot reads [`.github/plugin/marketplace.json`](.github/plugin/marketplace.json). This manifest lists plugins only; standalone skills belong in Maestro's catalogue. See the [official marketplace reference](https://docs.github.com/en/copilot/reference/cli-plugin-reference#marketplacejson).
@@ -25,7 +26,7 @@ Copilot reads [`.github/plugin/marketplace.json`](.github/plugin/marketplace.jso
 verification workflow with the project CLI and references. It uses the client's
 existing shell tool and requires Node.js 24+ or Bun, Git, Bash, a readable package
 mount and writable evidence storage in that execution environment. See its README
-for local development, publication status and setup.
+for installation and sandbox setup.
 
 ## Configure a source
 
