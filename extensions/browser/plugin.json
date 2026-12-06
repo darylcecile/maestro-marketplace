@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "browser",
+  "version": "1.0.0",
+  "description": "An embedded browser that Maestro agents can open and control for a task, with a Pick tool to attach page elements or areas to chat.",
+  "author": { "name": "Daryl Cecile" },
+  "repository": "https://github.com/darylcecile/maestro-marketplace",
+  "license": "MIT",
+  "keywords": ["browser", "web", "testing", "tools", "maestro"],
+  "extensions": {
+    "io.github.darylcecile.maestro": {
+      "apiVersion": 1,
+      "provider": "./io.github.darylcecile.maestro/provider.js",
+      "surfaces": [{ "id": "browser", "kind": "web", "title": "Browser" }]
+    }
+  }
+}
