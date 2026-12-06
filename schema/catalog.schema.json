@@ -43,7 +43,7 @@
       "required": ["id", "kind", "name", "description", "author", "homepage", "license", "tags", "source", "audits", "compatibility"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,127}$" },
-        "kind": { "enum": ["skill", "plugin", "extension"], "description": "extension is reserved and cannot currently be installed." },
+        "kind": { "enum": ["skill", "plugin", "extension"], "description": "extension is a Maestro-only package with host surfaces; Maestro installs only reviewed extensions whose repository, path and provider digest it pins." },
         "name": { "type": "string", "minLength": 1 },
         "description": { "type": "string", "minLength": 1 },
         "author": { "type": "string", "minLength": 1 },

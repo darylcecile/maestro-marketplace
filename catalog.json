@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/catalog.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T17:17:41Z",
+  "updatedAt": "2026-12-06T23:45:00Z",
   "items": [
     {
       "id": "groundwork",
@@ -45,6 +45,28 @@
         "supported": ["skills", "maestro-tools"],
         "unsupported": ["OpenCode runtime and services"],
         "summary": "Assign to a Maestro agent to activate core coding tools within its existing Copilot session and permission/sandbox boundaries. Other Agent Plugins clients can load the portable skill; executable tools require Maestro's host adapter."
+      }
+    },
+    {
+      "id": "maestro-browser",
+      "kind": "extension",
+      "name": "Browser",
+      "description": "An embedded browser that task agents can open and control, with a Pick tool to attach page elements or areas to chat.",
+      "author": "Daryl Cecile",
+      "version": "1.0.0",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/213cc1ab277357ee024b660922e9ed894dfc0db2/extensions/browser",
+      "license": "MIT",
+      "tags": ["browser", "web", "testing", "maestro"],
+      "source": {
+        "repository": "https://github.com/darylcecile/maestro-marketplace",
+        "path": "extensions/browser",
+        "revision": "213cc1ab277357ee024b660922e9ed894dfc0db2"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["maestro-tools", "maestro-surfaces"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Maestro-only extension. Assign to an agent with network permission; its task runs get browser tools and a per-task browser panel with Pick. Maestro installs it only at its pinned provider digest."
       }
     },
     {

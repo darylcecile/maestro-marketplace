@@ -4,9 +4,9 @@ A small, public catalogue of real agent skills and plugins. Packages can live in
 
 ## In Maestro
 
-Open **Marketplace**, choose a skill or plugin, and install it. Installed skills join your skill library. Assign a plugin in the agent editor to activate it for that agent. Installing or uninstalling a package does not change agent grants; an uninstalled assigned package is reported as missing.
+Open **Marketplace**, choose a skill, plugin or extension, and install it. Installed skills join your skill library. Assign a plugin or extension in the agent editor to activate it for that agent. Installing or uninstalling a package does not change agent grants; an uninstalled assigned package is reported as missing.
 
-Maestro reads [`catalog.json`](catalog.json), keeps a last-good cache, and ships a bundled bootstrap for offline browsing. Refresh errors remain visible. GitHub installs download only the selected package's files. Other public HTTPS Git hosts use a shallow pinned fetch into a temporary bare repository, then copy only the selected package's regular files, including references and licenses. No checkout, hooks, submodules or package installation scripts are run. The temporary source is removed after installation. Packages stay in Maestro's application data directory, not personal skill directories. The `extension` kind is reserved for future support and is not executable or installable.
+Maestro reads [`catalog.json`](catalog.json), keeps a last-good cache, and ships a bundled bootstrap for offline browsing. Refresh errors remain visible. GitHub installs download only the selected package's files. Other public HTTPS Git hosts use a shallow pinned fetch into a temporary bare repository, then copy only the selected package's regular files, including references and licenses. No checkout, hooks, submodules or package installation scripts are run. The temporary source is removed after installation. Packages stay in Maestro's application data directory, not personal skill directories. Extensions are Maestro-only packages with deeper host integration, such as an embedded browser surface. Maestro installs an extension only when it pins that entry's exact repository, path and provider SHA-256, so every provider change needs a Maestro update.
 
 ## In GitHub Copilot CLI
 
@@ -21,6 +21,8 @@ copilot plugin install groundwork@maestro-marketplace
 Copilot reads [`.github/plugin/marketplace.json`](.github/plugin/marketplace.json). This manifest lists plugins only; standalone skills belong in Maestro's catalogue. See the [official marketplace reference](https://docs.github.com/en/copilot/reference/cli-plugin-reference#marketplacejson).
 
 [`oc-harness`](plugins/oc-harness) ships a portable instruction skill and Maestro-specific core tools. Other compatible clients can load its skill; its executable tools require Maestro's host adapter. Maestro activates them inside its existing Copilot sessions, with per-agent assignment and the host's permission/sandbox boundaries.
+
+[`Browser`](extensions/browser) is a first-party Maestro extension. It gives task agents an embedded browser and lets you pick an element or area to attach to a chat. It is not listed for Copilot.
 
 [`Groundwork`](plugins/groundwork) packages its exploration, implementation and
 verification workflow with the project CLI and references. It uses the client's
