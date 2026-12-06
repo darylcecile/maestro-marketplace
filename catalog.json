@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/catalog.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T21:38:34.091Z",
+  "updatedAt": "2026-12-06T17:17:41Z",
   "items": [
     {
       "id": "groundwork",
@@ -74,6 +74,28 @@
         "supported": ["skills"],
         "unsupported": [],
         "summary": "Install to add the skill to Maestro's library, then explicitly grant it to an agent."
+      }
+    },
+    {
+      "id": "ibelick-extract-taste",
+      "kind": "skill",
+      "name": "Extract taste",
+      "description": "Turn visual references from websites, images, videos or apps into a live, editable code canvas with palettes, fonts, type scales and signature design elements.",
+      "author": "Julien Thibeaut (ibelick)",
+      "homepage": "https://github.com/ibelick/skills/tree/aa3806d9817883d1c9d7a0a31d14d22d2da06571/skills/extract-taste",
+      "license": "MIT",
+      "tags": ["design", "ui", "canvas"],
+      "source": {
+        "repository": "https://github.com/ibelick/skills",
+        "path": "skills/extract-taste",
+        "revision": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+        "licensePath": "LICENSE"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["skills"],
+        "unsupported": [],
+        "summary": "Grant the skill to an agent after installation. Includes the measurement script and canvas assets. Automated measurement and checks require Node.js 18+ and Chromium; video extraction requires ffmpeg. Manual and CSS-based fallbacks are available without Chrome."
       }
     },
     {

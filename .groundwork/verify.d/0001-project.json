@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "catalog": {
+      "command": "python3 -c 'import json; from jsonschema import Draft202012Validator, FormatChecker; schema = json.load(open(\"schema/catalog.schema.json\")); Draft202012Validator.check_schema(schema); Draft202012Validator(schema, format_checker=FormatChecker()).validate(json.load(open(\"catalog.json\"))); print(\"Catalogue schema and formats valid\")' && git diff --check",
+      "expect": "The complete catalogue conforms to its JSON Schema and the patch has no whitespace errors.",
+      "required": true,
+      "paths": ["catalog.json", "schema/catalog.schema.json"],
+      "covers": ["catalog-format"]
+    }
+  },
+  "behaviours": {
+    "catalog-format": {
+      "description": "Maestro reads catalogue entries in the documented schema.",
+      "paths": ["catalog.json", "schema/catalog.schema.json"],
+      "guide": ".groundwork/guides/project.md#catalogue-validation"
+    }
+  }
+}
