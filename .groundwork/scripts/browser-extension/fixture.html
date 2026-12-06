@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><title>Fixture</title>
+<style>body{font:14px sans-serif;margin:20px} .tall{height:2000px} #cover{position:relative} #shield{position:absolute;inset:0;background:rgba(0,0,0,.1)}</style></head>
+<body>
+<header><h1>Settings</h1><nav><a href="#a">Home</a> <a href="#b">Docs</a></nav></header>
+<main>
+  <p>Intro paragraph with a <a href="#c">link</a>.</p>
+  <button id="save">Save</button>
+  <div class="row"><button>Dup</button><button>Dup</button></div>
+  <div class="row"><button>Dup</button><button>Dup</button></div>
+  <button data-testid="cancel">Cancel</button>
+  <form id="f"><label for="email">Email address</label><input id="email" name="email" value="old@x.test">
+    <input name="q" placeholder="Search"><input type="checkbox" aria-label="Agree" checked>
+    <input type="password" name="pw" value="secret"><textarea name="notes"></textarea><button type="submit">Go</button></form>
+  <ul><li><span>One</span></li><li><span>Two</span></li></ul>
+  <div id="cover"><button id="hidden-btn">Covered</button><div id="shield"></div></div>
+  <div class="tall"></div>
+  <button id="far">Far away</button>
+</main>
+<script>
+  window.log = [];
+  document.addEventListener('click', e => { if (e.target.closest('button')) log.push('click:' + e.target.textContent) });
+  document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); log.push('submit:' + document.getElementById('email').value) });
+  document.addEventListener('keydown', e => log.push('keydown:' + e.key));
+</script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "browser-extension-build": {
+      "command": "cd extensions/browser && npm install --ignore-scripts --no-package-lock --no-audit --no-fund --silent && out=$(mktemp -d)/provider.js && npx --no-install esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2024 --log-level=warning --outfile=\"$out\" && cmp \"$out\" io.github.darylcecile.maestro/provider.js && ! grep -nE '^[[:space:]]*import[[:space:]]|require\\(' io.github.darylcecile.maestro/provider.js && shasum -a 256 io.github.darylcecile.maestro/provider.js",
+      "expect": "The committed provider.js is exactly the build of src/, contains no imports, and its SHA-256 is printed for the Maestro pin.",
+      "paths": ["extensions/browser/**"],
+      "covers": ["browser-extension-provider"]
+    },
+    "browser-extension-page": {
+      "command": "node .groundwork/scripts/browser-extension/driver.mjs",
+      "expect": "In headless Chrome's isolated world, snapshot locators resolve uniquely; click, type, press, scroll and screenshot tools drive the fixture; the picker selects elements and areas, cancels on Escape and __maestroPickCancel, and leaves no overlay.",
+      "paths": ["extensions/browser/**", ".groundwork/scripts/browser-extension/**"],
+      "covers": ["browser-extension-provider"]
+    }
+  },
+  "behaviours": {
+    "browser-extension-provider": {
+      "description": "The browser extension provider exposes agent browser tools and the Pick overlay that Maestro loads at its pinned digest.",
+      "paths": ["extensions/browser/**"],
+      "guide": ".groundwork/guides/browser-extension.md"
+    }
+  }
+}
