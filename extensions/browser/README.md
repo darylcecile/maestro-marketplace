@@ -5,6 +5,9 @@ the **network** permission and save the agent. Its next task activation receives
 the browser tools and instructions. Each task has its own browser, shown in
 Maestro's side panel. Existing in-flight turns continue.
 
+The browser is for you to review the agent's work and give feedback. Agents use it
+to show you what to review and to look at what you picked, not to test on their own.
+
 ## Tools
 
 | Tool | Purpose |

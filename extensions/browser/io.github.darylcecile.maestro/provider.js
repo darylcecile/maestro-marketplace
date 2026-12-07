@@ -282,12 +282,10 @@ var pageSource = (method) => `(arg) => (${library})().${method}(arg)`;
 var pickerSource = `() => (${library})().pick()`;
 
 // src/index.ts
-var instructions = `The browser extension controls this task's embedded browser in Maestro.
-Call browser_open (optionally with a URL) before other browser tools; it shows the task's browser to the user.
-Call browser_snapshot before acting and after the page changes. Act on elements through the locators it returns; do not invent selectors when a snapshot can supply one. Snapshots list only the current viewport, so use browser_scroll to reach other content.
-After each click, type, key press or navigation, verify the outcome with browser_snapshot, or browser_screenshot when visual layout matters. Report what you observed, not what you expected.
-Only http:, https: and about:blank URLs can be opened. Navigation failures are returned in the state's error field.
-The user can pick an element or area in the browser. A pick arrives as a chat attachment with a screenshot; its label contains the element's locator, which you can pass to browser tools.`;
+var instructions = `This task's embedded browser is where the user reviews your work and gives feedback. It is not a harness for your own testing or QA.
+Use browser_open to show the user what they should review, such as the page you changed.
+When the user picks an element or area, it arrives as a chat attachment with a screenshot and a label containing its locator. Use browser_snapshot or browser_screenshot with that locator to see what they are referring to.
+Use the other tools only to bring the page to the state the user needs to see or asked about. Act on locators from a snapshot or pick rather than inventing selectors. Only http:, https: and about:blank URLs can be opened; navigation failures are in the state's error field.`;
 var MODIFIERS = ["shift", "control", "alt", "meta"];
 var KEY_ALIASES = { ArrowUp: "Up", ArrowDown: "Down", ArrowLeft: "Left", ArrowRight: "Right", " ": "Space", Esc: "Escape", Return: "Enter" };
 var schema = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
@@ -361,7 +359,7 @@ var tools = [
   {
     name: "browser_open",
     permission: "network",
-    description: "Show this task's browser to the user and optionally load an http(s) URL. Returns the browser state.",
+    description: "Show the user this task's browser for review, optionally loading an http(s) URL. Returns the browser state.",
     parameters: schema({ url: { type: "string", minLength: 1 } }),
     execute: ({ url }, host) => surface(host).open(url)
   },
