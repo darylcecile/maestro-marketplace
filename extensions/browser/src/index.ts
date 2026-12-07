@@ -4,7 +4,7 @@ import { pageSource, pickerSource, type PageMethod } from './page'
 export const instructions = `This task's embedded browser is where the user reviews your work and gives feedback. It is not a harness for your own testing or QA.
 Use browser_open to show the user what they should review, such as the page you changed.
 When the user picks an element or area, it arrives as a chat attachment with a screenshot and a label containing its locator. Use browser_snapshot or browser_screenshot with that locator to see what they are referring to.
-Use the other tools only to bring the page to the state the user needs to see or asked about. Act on locators from a snapshot or pick rather than inventing selectors. Only http:, https: and about:blank URLs can be opened; navigation failures are in the state's error field.`
+You can fully control the browser when the user asks you to act in it, for example to demonstrate something, or to bring a page to the state they need to see. Do not use it on your own initiative to test your work. Act on locators from a snapshot or pick rather than inventing selectors. Only http:, https: and about:blank URLs can be opened; navigation failures are in the state's error field.`
 
 type Point = { x: number; y: number }
 
