@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/catalog.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T23:45:00Z",
+  "updatedAt": "2026-12-07T00:30:00Z",
   "items": [
     {
       "id": "groundwork",
@@ -54,13 +54,13 @@
       "description": "An embedded browser that task agents can open and control, with a Pick tool to attach page elements or areas to chat.",
       "author": "Daryl Cecile",
       "version": "1.0.0",
-      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/213cc1ab277357ee024b660922e9ed894dfc0db2/extensions/browser",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/4656134aee9a6dc67a60bf5248f60f0c552b7397/extensions/browser",
       "license": "MIT",
       "tags": ["browser", "web", "testing", "maestro"],
       "source": {
         "repository": "https://github.com/darylcecile/maestro-marketplace",
         "path": "extensions/browser",
-        "revision": "213cc1ab277357ee024b660922e9ed894dfc0db2"
+        "revision": "4656134aee9a6dc67a60bf5248f60f0c552b7397"
       },
       "audits": [],
       "compatibility": {
