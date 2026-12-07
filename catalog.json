@@ -54,13 +54,13 @@
       "description": "An embedded browser that task agents can open and control, with a Pick tool to attach page elements or areas to chat.",
       "author": "Daryl Cecile",
       "version": "1.0.0",
-      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/4656134aee9a6dc67a60bf5248f60f0c552b7397/extensions/browser",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/28637ca8e6ee5f13cf2c55a251262ef510382379/extensions/browser",
       "license": "MIT",
       "tags": ["browser", "web", "testing", "maestro"],
       "source": {
         "repository": "https://github.com/darylcecile/maestro-marketplace",
         "path": "extensions/browser",
-        "revision": "4656134aee9a6dc67a60bf5248f60f0c552b7397"
+        "revision": "28637ca8e6ee5f13cf2c55a251262ef510382379"
       },
       "audits": [],
       "compatibility": {
