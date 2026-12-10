@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/catalog.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T00:30:00Z",
+  "updatedAt": "2026-12-10T22:00:18.777Z",
   "items": [
     {
       "id": "groundwork",
@@ -184,6 +184,72 @@
         "supported": ["skills", "read-only-remote-mcp"],
         "unsupported": ["stateful remote agent_run workflows"],
         "summary": "Assign to an agent to expose its skills. Remote HTTPS tools require read-only annotations, agent read/network permissions and sandbox network access; service authentication or limits may also apply. Stateful agent_run workflows are not admitted. Installation does not prove a live service connection."
+      }
+    },
+    {
+      "id": "designer",
+      "kind": "extension",
+      "name": "designer",
+      "description": "An editable HTML and image design canvas with an inspector, persistent designs, export and structured context for task agents.",
+      "author": "Daryl Cecile",
+      "version": "0.1.0",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/b08544b7d95c050a9f02398a87d0a445114e0c9f/plugins/designer",
+      "license": "MIT (includes MIT-licensed Pine code, Copyright (c) 2026 Paul Henschel)",
+      "tags": ["design", "canvas", "html", "maestro"],
+      "source": {
+        "repository": "https://github.com/darylcecile/maestro-marketplace",
+        "path": "plugins/designer",
+        "revision": "b08544b7d95c050a9f02398a87d0a445114e0c9f"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["maestro-tools", "maestro-surfaces"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Requires Maestro's v2 extension runtime and matching reviewed package/provider pins. Owner edits use the design panel; agent tools require assignment and the relevant file permissions. Design files remain in task-scoped storage after the panel closes."
+      }
+    },
+    {
+      "id": "browser-use",
+      "kind": "extension",
+      "name": "browser-use",
+      "description": "Official browser tools for the owner's installed Chrome, Brave or Edge, connected through Maestro's browser companion and selected tab group.",
+      "author": "Daryl Cecile",
+      "version": "0.1.0",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/b08544b7d95c050a9f02398a87d0a445114e0c9f/plugins/browser-use",
+      "license": "MIT (includes MIT-licensed Pine code, Copyright (c) 2026 Paul Henschel, and Apache-2.0 Playwright MCP tool schemas)",
+      "tags": ["browser", "web", "automation", "maestro"],
+      "source": {
+        "repository": "https://github.com/darylcecile/maestro-marketplace",
+        "path": "plugins/browser-use",
+        "revision": "b08544b7d95c050a9f02398a87d0a445114e0c9f"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["maestro-tools"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Requires Maestro's v2 extension runtime, matching reviewed package/provider pins, and the configured companion in the owner's installed Chrome, Brave or Edge. Assigned agents use the connected tab group with network permission. Maestro's embedded Browser is a separate extension."
+      }
+    },
+    {
+      "id": "computer-use",
+      "kind": "extension",
+      "name": "computer-use",
+      "description": "Native desktop app inspection, screenshots and input through Maestro's task-worker native UI approval.",
+      "author": "Daryl Cecile",
+      "version": "0.1.0",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/b08544b7d95c050a9f02398a87d0a445114e0c9f/plugins/computer-use",
+      "license": "MIT (includes MIT-licensed Pine code, Copyright (c) 2026 Paul Henschel)",
+      "tags": ["computer-use", "desktop", "accessibility", "maestro"],
+      "source": {
+        "repository": "https://github.com/darylcecile/maestro-marketplace",
+        "path": "plugins/computer-use",
+        "revision": "b08544b7d95c050a9f02398a87d0a445114e0c9f"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["maestro-tools"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Requires Maestro's v2 extension runtime, matching reviewed package/provider pins and host-managed native helpers. An assigned task worker must obtain native UI access for the target app. Platform permissions and helper dependencies apply; installation alone grants no desktop access."
       }
     }
   ]

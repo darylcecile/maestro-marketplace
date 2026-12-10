@@ -8,9 +8,9 @@ Open **Marketplace**, choose a skill, plugin or extension, and install it. Insta
 
 Maestro reads [`catalog.json`](catalog.json), keeps a last-good cache, and ships a bundled bootstrap for offline browsing. Refresh errors remain visible. GitHub installs download only the selected package's files. Other public HTTPS Git hosts use a shallow pinned fetch into a temporary bare repository, then copy only the selected package's regular files, including references and licenses. No checkout, hooks, submodules or package installation scripts are run. The temporary source is removed after installation. Packages stay in Maestro's application data directory, not personal skill directories. Extensions are Maestro-only packages with deeper host integration, such as an embedded browser surface. Maestro executes a first-party provider only when its repository, package path and provider SHA-256 match the host's reviewed pins, so every provider change needs a Maestro update.
 
-## First-party extensions in preparation
+## First-party extensions
 
-These Pine-derived packages are being prepared in this repository. They are **not yet published catalogue entries**; local source or a successful build does not make them publicly installable.
+The catalogue lists these Pine-derived first-party packages at an immutable package commit. Use a Maestro build with the v2 extension runtime and matching reviewed package/provider pins.
 
 | ID and name | Package | Purpose |
 | --- | --- | --- |
