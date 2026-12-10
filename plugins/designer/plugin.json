@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "designer",
+  "version": "0.1.0",
+  "description": "Pine Design parity: a source-faithful HTML/image design canvas with inspector, pins and an agent design tool.",
+  "author": {
+    "name": "Daryl Cecile"
+  },
+  "repository": "https://github.com/darylcecile/maestro-marketplace",
+  "license": "MIT (includes MIT-licensed Pine code, Copyright (c) 2026 Paul Henschel)",
+  "keywords": [
+    "design",
+    "canvas",
+    "html",
+    "pine"
+  ],
+  "extensions": {
+    "io.github.darylcecile.maestro": {
+      "apiVersion": 2,
+      "provider": "./io.github.darylcecile.maestro/provider.js",
+      "capabilities": [
+        "files",
+        "dialogs",
+        "render",
+        "context"
+      ],
+      "renderer": {
+        "entry": "dist/renderer/index.js",
+        "styles": [
+          "dist/renderer/index.css"
+        ],
+        "title": "Design",
+        "frames": [
+          {
+            "id": "artboard",
+            "entry": "dist/frame/design.html",
+            "csp": "default-src 'none'; script-src 'self' blob: 'unsafe-eval'; style-src 'self' 'unsafe-inline' blob: data:; img-src data: blob:; font-src 'self' data: blob:; connect-src 'none'; media-src data: blob:; worker-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'"
+          }
+        ]
+      }
+    }
+  }
+}

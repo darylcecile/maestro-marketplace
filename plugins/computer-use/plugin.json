@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "computer-use",
+  "version": "0.1.0",
+  "description": "Pine computer-use parity: operate native desktop apps by accessibility outline, screenshots and input, inside the named, owner-approved app.",
+  "author": { "name": "Daryl Cecile" },
+  "repository": "https://github.com/darylcecile/maestro-marketplace",
+  "license": "MIT (includes MIT-licensed Pine code, Copyright (c) 2026 Paul Henschel)",
+  "keywords": ["computer-use", "desktop", "accessibility", "automation", "pine"],
+  "extensions": {
+    "io.github.darylcecile.maestro": {
+      "apiVersion": 2,
+      "provider": "./io.github.darylcecile.maestro/provider.js",
+      "capabilities": ["desktop"]
+    }
+  }
+}

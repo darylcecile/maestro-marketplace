@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "browser-use",
+  "version": "0.1.0",
+  "description": "Pine's browser tools for your own Chrome, Brave or Edge: the agent works in a tab group of yours through Maestro's browser extension, with the official Playwright tools.",
+  "author": {
+    "name": "Daryl Cecile"
+  },
+  "repository": "https://github.com/darylcecile/maestro-marketplace",
+  "license": "MIT (includes MIT-licensed Pine code, Copyright (c) 2026 Paul Henschel, and Apache-2.0 Playwright MCP tool schemas)",
+  "keywords": [
+    "browser",
+    "chrome",
+    "edge",
+    "brave",
+    "playwright",
+    "pine",
+    "maestro"
+  ],
+  "extensions": {
+    "io.github.darylcecile.maestro": {
+      "apiVersion": 2,
+      "provider": "./io.github.darylcecile.maestro/provider.js",
+      "capabilities": [
+        "files",
+        "browser"
+      ]
+    }
+  }
+}

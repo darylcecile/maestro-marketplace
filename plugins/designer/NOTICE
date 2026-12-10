@@ -1,0 +1,6 @@
+Designer (Maestro marketplace package)
+
+This package contains code ported from Pine (https://github.com/pmndre/pine,
+commit 097a20a7fb20d004dc1c6c761caf700fa3ecec3f), licensed under the MIT
+License, Copyright (c) 2026 Paul Henschel. The full license text is in
+LICENSE-PINE and must accompany every copy or substantial portion.

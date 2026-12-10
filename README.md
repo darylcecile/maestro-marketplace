@@ -1,12 +1,24 @@
 # Maestro Marketplace
 
-A small, public catalogue of real agent skills and plugins. Packages can live in this repository or another public HTTPS Git repository, including GitHub, GitLab, Codeberg and self-hosted Git services. Catalogue entries point to their exact directory and commit.
+A small, public catalogue of real agent skills, plugins and extensions. Packages can live in this repository or another public HTTPS Git repository, including GitHub, GitLab, Codeberg and self-hosted Git services. Catalogue entries point to their exact directory and commit.
 
 ## In Maestro
 
 Open **Marketplace**, choose a skill, plugin or extension, and install it. Installed skills join your skill library. Assign a plugin or extension in the agent editor to activate it for that agent. Installing or uninstalling a package does not change agent grants; an uninstalled assigned package is reported as missing.
 
-Maestro reads [`catalog.json`](catalog.json), keeps a last-good cache, and ships a bundled bootstrap for offline browsing. Refresh errors remain visible. GitHub installs download only the selected package's files. Other public HTTPS Git hosts use a shallow pinned fetch into a temporary bare repository, then copy only the selected package's regular files, including references and licenses. No checkout, hooks, submodules or package installation scripts are run. The temporary source is removed after installation. Packages stay in Maestro's application data directory, not personal skill directories. Extensions are Maestro-only packages with deeper host integration, such as an embedded browser surface. Maestro installs an extension only when it pins that entry's exact repository, path and provider SHA-256, so every provider change needs a Maestro update.
+Maestro reads [`catalog.json`](catalog.json), keeps a last-good cache, and ships a bundled bootstrap for offline browsing. Refresh errors remain visible. GitHub installs download only the selected package's files. Other public HTTPS Git hosts use a shallow pinned fetch into a temporary bare repository, then copy only the selected package's regular files, including references and licenses. No checkout, hooks, submodules or package installation scripts are run. The temporary source is removed after installation. Packages stay in Maestro's application data directory, not personal skill directories. Extensions are Maestro-only packages with deeper host integration, such as an embedded browser surface. Maestro executes a first-party provider only when its repository, package path and provider SHA-256 match the host's reviewed pins, so every provider change needs a Maestro update.
+
+## First-party extensions in preparation
+
+These Pine-derived packages are being prepared in this repository. They are **not yet published catalogue entries**; local source or a successful build does not make them publicly installable.
+
+| ID and name | Package | Purpose |
+| --- | --- | --- |
+| `designer` | [`plugins/designer`](plugins/designer) | Editable HTML/image design canvas, inspector and structured design context. |
+| `browser-use` | [`plugins/browser-use`](plugins/browser-use) | Tools for the owner's installed Chrome, Brave or Edge through its browser companion. |
+| `computer-use` | [`plugins/computer-use`](plugins/computer-use) | Native desktop control within the worker's approved app. |
+
+Each uses catalogue `kind: "extension"`, the Maestro v2 extension runtime and its own package-contained builds and licence notices. The existing [`maestro-browser`](extensions/browser) entry remains a separate extension. See the [delivery guide](.groundwork/guides/pine-extension-delivery.md) for immutable source pins, complete package digests and publication steps.
 
 ## In GitHub Copilot CLI
 
@@ -18,7 +30,7 @@ copilot plugin install frontend-design@maestro-marketplace
 copilot plugin install groundwork@maestro-marketplace
 ```
 
-Copilot reads [`.github/plugin/marketplace.json`](.github/plugin/marketplace.json). This manifest lists plugins only; standalone skills belong in Maestro's catalogue. See the [official marketplace reference](https://docs.github.com/en/copilot/reference/cli-plugin-reference#marketplacejson).
+Copilot reads [`.github/plugin/marketplace.json`](.github/plugin/marketplace.json). This manifest lists portable plugins only; standalone skills and Maestro-only extensions belong in Maestro's catalogue. The `designer`, `browser-use` and `computer-use` packages require Maestro and are not Copilot plugin listings. See the [official marketplace reference](https://docs.github.com/en/copilot/reference/cli-plugin-reference#marketplacejson).
 
 [`oc-harness`](plugins/oc-harness) ships a portable instruction skill and Maestro-specific core tools. Other compatible clients can load its skill; its executable tools require Maestro's host adapter. Maestro activates them inside its existing Copilot sessions, with per-agent assignment and the host's permission/sandbox boundaries.
 
@@ -44,6 +56,8 @@ Edit `catalog.json` using [`schema/catalog.schema.json`](schema/catalog.schema.j
 
 `repository` accepts GitHub's `owner/repo` shorthand or a public HTTPS Git repository URL, such as `https://gitlab.com/organization/agent-tools.git`. It must not include credentials. `path` is relative to that repository's root; an empty path selects the root. `revision` must be a full 40-character commit SHA. Non-GitHub installs require the system `git` command and a public repository that allows fetching the pinned commit. An unavailable source produces an explicit installation error.
 
+For packages in this repository, commit the complete package before adding its catalogue entry, then pin the entry to that package commit in a second commit. A catalogue cannot pin to the SHA of its own not-yet-created commit. Branch names, tags and invented SHA values are not release pins.
+
 When a package's license lives outside its directory, set `licensePath` to that repository-relative file; Maestro preserves it as `LICENSE.upstream` (with the original extension). References within the package remain intact. Selected packages containing symlinks or submodules are rejected. Keep required files inside the selected package tree.
 
 Plugins can use the canonical [Agent Plugins](https://agent-plugins.org) root `plugin.json` and `skills/`/`mcp.json`, or a supported legacy Copilot manifest layout, including `.claude-plugin/plugin.json`. Maestro's catalogue `compatibility` describes the components that its current host supports; it is not an activation status or a security verdict. See the plugin's own README for its requirements.
@@ -64,3 +78,5 @@ This catalogue and original repository material are [MIT licensed](LICENSE). Ext
 
 Bundled Groundwork source retains its [upstream licensing status](plugins/groundwork/UPSTREAM.md);
 the catalogue's MIT license does not relicense it.
+
+The three Pine-derived packages retain Pine's MIT notice (Copyright © 2026 Paul Henschel) from upstream commit `097a20a7fb20d004dc1c6c761caf700fa3ecec3f`. Each package carries `LICENSE-PINE` and its own provenance. Additional bundled source and assets retain their separate notices, including Playwright MCP's Apache-2.0 material in Browser Use. Review those package notices when redistributing a build.

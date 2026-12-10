@@ -20,7 +20,7 @@
       "properties": {
         "repository": { "type": "string", "pattern": "^(https://[^?#]+|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)$", "description": "Public HTTPS Git repository without credentials, or GitHub owner/repo shorthand." },
         "path": { "type": "string", "description": "Repository-relative package directory; empty selects the root. No traversal, symlinks or submodules." },
-        "revision": { "type": "string", "pattern": "^[a-fA-F0-9]{40}$" },
+        "revision": { "type": "string", "pattern": "^[a-fA-F0-9]{40}$", "description": "Full immutable commit SHA containing the complete installable package. For packages hosted here, use the package commit preceding the catalogue update; never a branch, tag or placeholder." },
         "licensePath": { "type": "string", "minLength": 1, "description": "Repository-relative license file to preserve if outside the package." }
       }
     },
@@ -43,7 +43,7 @@
       "required": ["id", "kind", "name", "description", "author", "homepage", "license", "tags", "source", "audits", "compatibility"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]{0,127}$" },
-        "kind": { "enum": ["skill", "plugin", "extension"], "description": "extension is a Maestro-only package with host surfaces; Maestro installs only reviewed extensions whose repository, path and provider digest it pins." },
+        "kind": { "enum": ["skill", "plugin", "extension"], "description": "extension is a Maestro-only package with host capabilities. Executable providers require the host's reviewed repository, package path and digest pins. Its directory may be plugins/{id}; the directory name does not make it a portable plugin." },
         "name": { "type": "string", "minLength": 1 },
         "description": { "type": "string", "minLength": 1 },
         "author": { "type": "string", "minLength": 1 },

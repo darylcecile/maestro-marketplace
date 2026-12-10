@@ -1,0 +1,32 @@
+{
+	"manifest_version": 3,
+	"name": "Maestro",
+	"version": "0.1.0",
+	"description": "Lets your Maestro agents work in this browser: in a tab group of their own, with the tabs you put there.",
+	"minimum_chrome_version": "125",
+	"key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuIyHFDRFUv/P1ke+NwtvOeEDMtmr+eHZfwyUB8TEfNkW3ARpsuzJhwopKIHP2MA6HzddCOT2HYWQvBFFr3kBV1s62/FlQyTl3P6FgIvSx13VKwZ1mqZ7eUv7pMoNNjtkZT1ZT1+u5ddNb8GpnlhcfwCvc4CBLEKGartIShB3qyNRo6F118y+46gaxLC1HflqCEDWxY7WVr3r/SQw90mTnGZshoTa7YdVHky22JjYLpiHH8HVDGckqLcTXEXIwlMr/rMNr+mYZXnHfujXdzPFXCYdU0+x8FvZisj3fYEvmkcsuaKLbMGyIxXwDMMQY7v6ZGaUe8ChN/ZAXSXFiVp0RwIDAQAB",
+	"icons": {
+		"16": "icons/16.png",
+		"32": "icons/32.png",
+		"48": "icons/48.png",
+		"128": "icons/128.png"
+	},
+	"action": {
+		"default_title": "Maestro",
+		"default_popup": "popup.html",
+		"default_icon": {
+			"16": "icons/16.png",
+			"32": "icons/32.png"
+		}
+	},
+	"background": {
+		"service_worker": "background.js"
+	},
+	"permissions": [
+		"debugger",
+		"tabGroups",
+		"nativeMessaging",
+		"storage",
+		"alarms"
+	]
+}

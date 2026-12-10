@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/darylcecile/maestro-marketplace",
+  "upstream": {
+    "repository": "https://github.com/pmndre/pine",
+    "revision": "097a20a7fb20d004dc1c6c761caf700fa3ecec3f"
+  },
+  "items": [
+    {
+      "id": "designer",
+      "description": "An editable HTML and image design canvas with an inspector, persistent designs, export and structured context for task agents.",
+      "tags": ["design", "canvas", "html", "maestro"],
+      "compatibility": {
+        "supported": ["maestro-tools", "maestro-surfaces"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Requires Maestro's v2 extension runtime and matching reviewed package/provider pins. Owner edits use the design panel; agent tools require assignment and the relevant file permissions. Design files remain in task-scoped storage after the panel closes."
+      }
+    },
+    {
+      "id": "browser-use",
+      "description": "Official browser tools for the owner's installed Chrome, Brave or Edge, connected through Maestro's browser companion and selected tab group.",
+      "tags": ["browser", "web", "automation", "maestro"],
+      "compatibility": {
+        "supported": ["maestro-tools"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Requires Maestro's v2 extension runtime, matching reviewed package/provider pins, and the configured companion in the owner's installed Chrome, Brave or Edge. Assigned agents use the connected tab group with network permission. Maestro's embedded Browser is a separate extension."
+      }
+    },
+    {
+      "id": "computer-use",
+      "description": "Native desktop app inspection, screenshots and input through Maestro's task-worker native UI approval.",
+      "tags": ["computer-use", "desktop", "accessibility", "maestro"],
+      "compatibility": {
+        "supported": ["maestro-tools"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Requires Maestro's v2 extension runtime, matching reviewed package/provider pins and host-managed native helpers. An assigned task worker must obtain native UI access for the target app. Platform permissions and helper dependencies apply; installation alone grants no desktop access."
+      }
+    }
+  ]
+}
