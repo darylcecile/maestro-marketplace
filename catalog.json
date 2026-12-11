@@ -60,7 +60,7 @@
       "source": {
         "repository": "https://github.com/darylcecile/maestro-marketplace",
         "path": "extensions/browser",
-        "revision": "9734cdd2cc2c87040942786d9db44f3fe3c7fbf7"
+        "revision": "802ad80121bc3dee08ad761a96d81f9212a8345a"
       },
       "audits": [],
       "compatibility": {
@@ -199,7 +199,7 @@
       "source": {
         "repository": "https://github.com/darylcecile/maestro-marketplace",
         "path": "plugins/designer",
-        "revision": "9734cdd2cc2c87040942786d9db44f3fe3c7fbf7"
+        "revision": "802ad80121bc3dee08ad761a96d81f9212a8345a"
       },
       "audits": [],
       "compatibility": {
