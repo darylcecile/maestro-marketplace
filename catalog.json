@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/catalog.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T02:49:17.213Z",
+  "updatedAt": "2026-12-11T17:57:35.399Z",
   "items": [
     {
       "id": "groundwork",
@@ -250,6 +250,28 @@
         "supported": ["maestro-tools"],
         "unsupported": ["other Agent Plugins clients"],
         "summary": "Requires Maestro's v2 extension runtime, matching reviewed package/provider pins and host-managed native helpers. An assigned task worker must obtain native UI access for the target app. Platform permissions and helper dependencies apply; installation alone grants no desktop access."
+      }
+    },
+    {
+      "id": "surface-explorer",
+      "kind": "extension",
+      "name": "Surface Explorer",
+      "description": "Native component demos with their React TSX source, surface lifecycle and persistent notes, plus a public extension-authoring guide.",
+      "author": "Daryl Cecile",
+      "version": "1.0.0",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/14f6a9a922832a3f30044e5a782726ab034ea1bb/extensions/surface-explorer",
+      "license": "MIT",
+      "tags": ["extensions", "components", "examples", "maestro"],
+      "source": {
+        "repository": "https://github.com/darylcecile/maestro-marketplace",
+        "path": "extensions/surface-explorer",
+        "revision": "14f6a9a922832a3f30044e5a782726ab034ea1bb"
+      },
+      "audits": [],
+      "compatibility": {
+        "supported": ["maestro-surfaces"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Requires Maestro's v3 host-rendered surfaces and matching reviewed package/provider pins. Explorer, Lifecycle and Notes demonstrate the React TSX SDK. The FileField example needs native desktop dialogs; Designer and WebView are declaration recipes linked to their complete packages."
       }
     }
   ]
