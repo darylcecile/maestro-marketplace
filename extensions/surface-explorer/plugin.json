@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "surface-explorer",
+  "version": "1.0.0",
+  "description": "Live examples of Maestro's native extension components, each with the React TSX source that produced it, plus surface lifecycle and persistent notes examples.",
+  "author": { "name": "Daryl Cecile" },
+  "repository": "https://github.com/darylcecile/maestro-marketplace",
+  "license": "MIT",
+  "keywords": ["extensions", "components", "examples", "maestro"],
+  "extensions": {
+    "io.github.darylcecile.maestro": {
+      "apiVersion": 3,
+      "provider": "./io.github.darylcecile.maestro/provider.js",
+      "capabilities": ["dialogs"],
+      "surfaces": [
+        { "id": "explorer", "title": "Surface Explorer", "icon": "compass" },
+        { "id": "lifecycle", "title": "Lifecycle", "icon": "layers" },
+        { "id": "notes", "title": "Saved Notes", "icon": "file" }
+      ]
+    }
+  }
+}

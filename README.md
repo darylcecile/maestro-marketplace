@@ -10,22 +10,27 @@ Maestro reads [`catalog.json`](catalog.json), keeps a last-good cache, and ships
 
 ## First-party extensions
 
-First-party extension source uses the contracts below. Catalogue entries select an immutable package commit, and Maestro must carry its exact reviewed package/provider pins. New Designer and embedded Browser packages require a host with v3 surface support; Browser Use and Computer Use retain their headless v2 contract.
+First-party extension source uses the contracts below. Catalogue entries select an immutable package commit, and Maestro must carry its exact reviewed package/provider pins. Designer, embedded Browser and Surface Explorer require a host with v3 surface support; Browser Use and Computer Use retain their headless v2 contract.
 
 | Catalogue ID | Package | Contract and purpose |
 | --- | --- | --- |
 | `designer` | [`plugins/designer`](plugins/designer) | **V3:** host-owned complete HTML/image design canvas and inspector; provider-owned files, tools and structured context. |
 | `maestro-browser` | [`extensions/browser`](extensions/browser) | **V3:** host WebView with the existing task browser, navigation and Pick. Manifest name remains `browser`; display name is Browser. |
+| `surface-explorer` | [`extensions/surface-explorer`](extensions/surface-explorer) | **V3:** native component demos with TSX source, lifecycle and persistent notes; public surface-authoring and declaration guide. |
 | `browser-use` | [`plugins/browser-use`](plugins/browser-use) | **V2, headless:** tools for the owner's installed Chrome, Brave or Edge through its browser companion. |
 | `computer-use` | [`plugins/computer-use`](plugins/computer-use) | **V2, headless:** native desktop control within the worker's approved app. |
 
-Each uses catalogue `kind: "extension"` and carries its reviewed provider build and licence notices. V3 manifests declare named `surfaces`; providers return a strict flat spec and typed actions. Maestro supplies the fixed UI bundle, UISDK component registry and Designer/WebView specialists. Packages cannot declare a renderer entry, CSS, executable frame or custom HTML UI. Domain tools, files, context and exports remain in the provider and work with the UI closed. The [host authoring examples](https://github.com/darylcecile/maestro/blob/main/docs/extension-authoring.md) require access to Maestro's private repository and become available there when the host documentation is delivered to `main`. The [delivery guide](.groundwork/guides/pine-extension-delivery.md) is in this repository.
+Each uses catalogue `kind: "extension"` and carries its reviewed provider build and licence notices. V3 manifests declare named `surfaces`; authors map them to React TSX components with `runtime.ui = defineSurfaces(...)` from `@maestro/extensions`. Components use normal hooks, local state, effects and typed callbacks. The SDK translates them into the validated host protocol; Maestro supplies the fixed UI bundle, UISDK controls and Designer/WebView specialists. Packages cannot declare a renderer entry, CSS, executable frame or custom HTML UI. Domain tools, files, context and exports remain in the provider and work with the UI closed.
+
+Start with [Surface Explorer's public authoring guide and source](extensions/surface-explorer): it demonstrates 35 general-purpose components, lifecycle hooks and persisted state, and links complete Designer/WebView implementations. The [host authoring reference](https://github.com/darylcecile/maestro/blob/main/docs/extension-authoring.md) provides additional detail for readers with access to Maestro's private repository. The [first-party delivery guide](.groundwork/guides/pine-extension-delivery.md) covers the existing Designer, Browser, Browser Use and Computer Use release set.
 
 A compatible host preserves exact previously reviewed v2 installations and the original v1 Browser adapter. Refresh changes catalogue metadata only; installing an intact existing package returns it unchanged. The owner's normal uninstall/reinstall selects the new package, retaining task files, extension settings and task/thread context. Host restart does not reset data, rewrite receipts or automatically update packages. This compatibility lane does not give the old package renderer the v3 host-rendering guarantee.
 
 ### Prepare first-party delivery
 
-After all four implementations and package builds are coherent, the existing `.groundwork/scripts/pine-extension-delivery.mjs --working-tree` validates them and records provisional digests. `--package maestro-browser` selects the Browser catalogue identity; `--export-fixture` copies exact hashed bytes to a fresh isolated fixture directory. These operations do not publish or update the live catalogue.
+Surface Explorer uses the [same delivery helper with its own metadata](.groundwork/guides/pine-extension-delivery.md#surface-explorer-delivery). After its implementation and package freeze, include `surface-explorer-delivery` in the verification batch. Pass `--config .groundwork/config/surface-explorer.json` to prepare only this package's fixture or immutable release candidate.
+
+For Designer, Browser, Browser Use and Computer Use, finish all four implementations and package builds before running `.groundwork/scripts/pine-extension-delivery.mjs --working-tree` to validate them and record provisional digests. `--package maestro-browser` selects the Browser catalogue identity; `--export-fixture` copies exact hashed bytes to a fresh isolated fixture directory. These operations do not publish or update the live catalogue.
 
 For release, commit the complete package outputs as **A**, then pass A's actual full SHA to `--revision "$PACKAGE_COMMIT" --output <directory>`. Review the generated candidate, coordinate the host's paired pins and bootstrap, and commit the catalogue pointing to A as **B**. The compatible host must be available before or with v3 catalogue activation. Include `extensions/browser` as well as all three Pine-derived plugins; preserve all other catalogue entries. No branch name, guessed revision or working-tree digest is a release pin.
 
@@ -39,7 +44,7 @@ copilot plugin install frontend-design@maestro-marketplace
 copilot plugin install groundwork@maestro-marketplace
 ```
 
-Copilot reads [`.github/plugin/marketplace.json`](.github/plugin/marketplace.json). This manifest lists portable plugins only; standalone skills and Maestro-only extensions belong in Maestro's catalogue. The four first-party extensions above require Maestro and are not Copilot plugin listings. See the [official marketplace reference](https://docs.github.com/en/copilot/reference/cli-plugin-reference#marketplacejson).
+Copilot reads [`.github/plugin/marketplace.json`](.github/plugin/marketplace.json). This manifest lists portable plugins only; standalone skills and Maestro-only extensions belong in Maestro's catalogue. The first-party extensions above require Maestro and are not Copilot plugin listings. See the [official marketplace reference](https://docs.github.com/en/copilot/reference/cli-plugin-reference#marketplacejson).
 
 [`oc-harness`](plugins/oc-harness) ships a portable instruction skill and Maestro-specific core tools. Other compatible clients can load its skill; its executable tools require Maestro's host adapter. Maestro activates them inside its existing Copilot sessions, with per-agent assignment and the host's permission/sandbox boundaries.
 

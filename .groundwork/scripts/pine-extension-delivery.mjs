@@ -6,16 +6,18 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
-const metadata = JSON.parse(readFileSync(path.join(root, '.groundwork/config/pine-extensions.json'), 'utf8'))
 const namespace = 'io.github.darylcecile.maestro'
 const providerPath = `${namespace}/provider.js`
 const { values } = parseArgs({ options: {
+  config: { type: 'string' },
   'working-tree': { type: 'boolean' },
   revision: { type: 'string' },
   output: { type: 'string' },
   package: { type: 'string', multiple: true },
   'export-fixture': { type: 'boolean' },
 } })
+const metadataPath = path.resolve(root, values.config ?? '.groundwork/config/pine-extensions.json')
+const metadata = JSON.parse(readFileSync(metadataPath, 'utf8'))
 
 function git(args) {
   return execFileSync('git', args, { cwd: root, maxBuffer: 64 * 1024 * 1024 })

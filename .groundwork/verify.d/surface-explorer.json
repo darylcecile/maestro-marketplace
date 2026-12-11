@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "surface-explorer-build": {
+      "command": "node .groundwork/scripts/surface-explorer-build.mjs",
+      "expect": "Surface Explorer typechecks; an evidence-only rebuild matches the prepared provider bytes; esbuild reports one import-free output using package-contained inputs and one React; exact data-URL exports render all three initial named snapshots with a controlled host. Author documentation references the public marketplace. This does not exercise live UI, native services or persistent state.",
+      "paths": ["extensions/surface-explorer/**", "sdk/maestro-extensions-0.1.0.tgz", ".groundwork/scripts/surface-explorer-build.mjs", ".groundwork/scripts/browser-extension/verify-bundle.mjs"],
+      "artifacts": ["build-summary.json", "typecheck.log", "build.log", "provider.js", "metafile.json", "public-links.json", "surface-snapshots.json"]
+    },
+    "surface-explorer-delivery": {
+      "command": "node .groundwork/scripts/pine-extension-delivery.mjs --config .groundwork/config/surface-explorer.json --working-tree",
+      "expect": "Surface Explorer declares a v3 provider and named surfaces, contains nonempty provider output, README and LICENSE, fits Maestro's download limits, and records every installable file plus its provider/package digests. This static check does not build or execute the provider or establish publication.",
+      "kind": "constraint",
+      "paths": ["extensions/surface-explorer/**", ".groundwork/config/surface-explorer.json", ".groundwork/scripts/pine-extension-delivery.mjs"],
+      "covers": ["surface-explorer-delivery"],
+      "artifacts": ["package-pins.json"]
+    }
+  },
+  "behaviours": {
+    "surface-explorer-delivery": {
+      "description": "Surface Explorer has an installable v3 package file set with required provider output, documentation and licence, plus recorded provider/whole-package identities.",
+      "paths": ["extensions/surface-explorer/**", ".groundwork/config/surface-explorer.json"],
+      "entry": "node .groundwork/scripts/pine-extension-delivery.mjs --config .groundwork/config/surface-explorer.json --working-tree",
+      "guide": ".groundwork/guides/pine-extension-delivery.md#surface-explorer-delivery"
+    }
+  }
+}

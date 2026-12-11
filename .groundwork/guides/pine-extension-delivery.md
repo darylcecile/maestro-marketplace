@@ -70,6 +70,24 @@ Any package file change, including README/licence/source edits, changes its comp
 
 Catalogue refresh updates metadata only, and `install(existing)` returns an intact installation unchanged. A new host preserves exact previously reviewed installations on restart. Normal owner uninstall/reinstall selects the new surface package while retaining task files, settings and task/thread context. Exercise that rollout in isolated fixtures; do not rewrite receipts, reset user data or add an automatic updater. The old v2 renderer remains explicitly legacy, not host-rendered v3.
 
+## Surface Explorer delivery
+
+Surface Explorer uses the same helper with its own [release metadata](../config/surface-explorer.json). The `--config` option selects that file instead of the default four-package release set. After implementation and package freeze, include `surface-explorer-delivery` in the coordinated Groundwork verification batch. It performs only the static package checks described above; component behavior, build reproducibility and visual review need their own evidence.
+
+`surface-explorer-build` runs the package's TypeScript check and rebuilds into the evidence directory, compares the output with the prepared provider, reuses the Browser bundle check for no-import metadata/data-URL loading, and checks package-contained inputs, one React instance and all three initial named snapshots using a controlled host. It records static public author-reference destinations without fetching them. Typecheck and build failures are collected together; this check does not exercise actual UI or durable state. Run the bounded static batch with `groundwork verify surface-explorer-build surface-explorer-delivery` after parent authorization.
+
+For a frozen pre-publication fixture, use `--config .groundwork/config/surface-explorer.json --working-tree --export-fixture --output <fresh-directory>`. The fixture retains the same explicit uncommitted-source label and does not change the catalogue or host pins.
+
+After authorized creation of the complete package commit, prepare its immutable catalogue candidate:
+
+```sh
+node .groundwork/scripts/pine-extension-delivery.mjs \
+  --config .groundwork/config/surface-explorer.json \
+  --revision "$PACKAGE_COMMIT" --output .groundwork/tmp/surface-explorer-release
+```
+
+`PACKAGE_COMMIT` must be the actual full SHA containing `extensions/surface-explorer`. This configuration changes only that catalogue ID in the generated candidate. Review its exact paired digests for Maestro's v3 host lane, add the same entry to the host bootstrap and publish through the two-commit flow above. A package README or source edit changes the package digest even if the provider bundle is unchanged.
+
 ## Digest format
 
 The preparation helper uses the same algorithm as Maestro's `src/main/marketplace/files.ts`: sort regular files by package-relative POSIX path, hash each file with SHA-256, then hash the concatenation of `path + NUL + lowercase file SHA-256 + newline`. The result is a digest of the complete installable package, not only its build output. Runtime receipts and writable task data live outside this tree.

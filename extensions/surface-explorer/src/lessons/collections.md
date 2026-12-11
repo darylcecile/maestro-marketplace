@@ -1,0 +1,7 @@
+- **List**, **Table** and **Tree** take `selection` (`none`, `single`, `multiple`), controlled `selectedIds` and `onSelectionChange`.
+- Row `actions` are objects with an `onAction` closure. The action `id` is optional.
+- Rows with `disabled: true` cannot be selected or act.
+- **Table** cells are typed: `text`, `icon` or `status`. Sorting is controlled with `sort` and `onSortChange`. The table shows rows in the order you give, so sort your data too.
+- **Tree** items are a flat array linked by `parentId`. Expansion is controlled with `expandedIds` and `onExpandedChange`.
+- Each collection has an `empty` slot. Remove every table row to see it.
+- Keep row ids stable. They identify your data across renders.
