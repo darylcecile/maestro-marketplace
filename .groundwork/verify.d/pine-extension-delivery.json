@@ -1,5 +1,16 @@
 {
   "checks": {
+    "extension-sdk-consumer": {
+      "command": "node .groundwork/scripts/extension-sdk-consumer.mjs",
+      "expect": "A clean consumer installs the SDK archive, type-checks its exports and TSX with full declaration checking, resolves one React instance, bundles without external inputs/imports, and executes the consumer and both prepared UI providers as data URLs.",
+      "paths": ["sdk/**", "plugins/designer/**", "extensions/browser/**", ".groundwork/scripts/extension-sdk-consumer.mjs"],
+      "artifacts": ["sdk-consumer.json", "bundle-meta.json"]
+    },
+    "designer-package": {
+      "command": "cd plugins/designer && npm run check && npm test && out=$(mktemp -d) && trap 'rm -rf \"$out\"' EXIT && cp io.github.darylcecile.maestro/provider.js \"$out/provider.js\" && npm run build && cmp \"$out/provider.js\" io.github.darylcecile.maestro/provider.js && shasum -a 256 io.github.darylcecile.maestro/provider.js",
+      "expect": "Designer type-checks, passes its domain tests, and its actual package build reproduces the prepared no-import provider byte-for-byte within installer size limits.",
+      "paths": ["plugins/designer/**", "sdk/maestro-extensions-0.1.0.tgz"]
+    },
     "pine-extension-delivery": {
       "command": "node .groundwork/scripts/pine-extension-delivery.mjs --working-tree",
       "expect": "Designer and Browser declare v3 named host surfaces without package renderers; headless Browser Use and Computer Use retain v2. All four contain required provider builds, docs and licences (Pine provenance for the three derived plugins, own LICENSE for Browser); complete package/provider digests and API versions are recorded without publication.",

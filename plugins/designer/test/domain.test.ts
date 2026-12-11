@@ -164,5 +164,10 @@ test("pins keep their workspace through the host context and in the formatted po
 });
 
 test("the Design surface renders the host Designer specialist", async () => {
-	assert.deepEqual(await runtime.ui!.render("default", fakeHost()), { version: 1, root: "designer", elements: { designer: { type: "Designer", props: { protocol: 1 } } } });
+	const spec = await runtime.ui!.render("default", fakeHost());
+	assert.equal(spec.version, 1);
+	assert.equal(Object.keys(spec.elements).length, 1);
+	const root = spec.elements[spec.root];
+	assert.equal(root.type, "Designer");
+	assert.equal(root.props.protocol, 1);
 });

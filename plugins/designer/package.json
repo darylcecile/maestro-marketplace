@@ -7,10 +7,13 @@
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.json",
     "build": "vite build && node scripts/verify-bundle.mjs",
-    "test": "node --test test/*.test.ts"
+    "test": "node scripts/test.mjs"
   },
   "devDependencies": {
+    "@maestro/extensions": "file:../../sdk/maestro-extensions-0.1.0.tgz",
     "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
     "typescript": "7.0.2",
     "vite": "8.4.0"
   }

@@ -1,3 +1,4 @@
+import type { defineSurfaces } from '@maestro/extensions'
 /** Type-only subset of Maestro src/shared/extensions.ts and extension-ui.ts (extension contract v3) used by this provider. Keep in sync. */
 export const EXTENSION_API_VERSION = 3 as const
 export type ExtensionCapability = 'files' | 'dialogs' | 'render' | 'context' | 'browser' | 'desktop'
@@ -9,9 +10,6 @@ export interface ExtensionManifest {
   /** Named host-rendered contributions; `icon` names an artwork in Maestro's fixed host icon set. */
   surfaces?: { id: string; title: string; icon?: string }[]
 }
-/** This provider renders only the root host Designer specialist; Maestro's extension-ui.ts defines every element. */
-export type ExtensionUIElement = { type: 'Designer'; props: { protocol: 1 } }
-export interface ExtensionUISpec { version: 1; root: string; elements: Record<string, ExtensionUIElement> }
 export interface ExtensionRect { x: number; y: number; width: number; height: number }
 export interface ExtensionSelection {
   source: 'canvas' | 'browser' | 'desktop'
@@ -87,9 +85,8 @@ export interface ExtensionHost {
 }
 export interface ExtensionRuntime {
   rpc: Record<string, (params: any, host: ExtensionHost) => unknown | Promise<unknown>>
-  ui?: {
-    render(surfaceId: string, host: ExtensionHost): ExtensionUISpec | Promise<ExtensionUISpec>
-  }
+  /** Authored in TSX (src/surface.tsx); @maestro/extensions defineSurfaces produces the host-rendered ui runtime. */
+  ui?: ReturnType<typeof defineSurfaces>
   toolEnabled?(name: string, configuration: Record<string, unknown>): boolean
   /** Owns the domain context, including selection. A null result suppresses it; the host only supplies a selection fallback when this hook is absent. */
   contextNote?(host: ExtensionHost): string | null | Promise<string | null>

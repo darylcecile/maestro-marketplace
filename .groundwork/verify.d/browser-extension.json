@@ -1,9 +1,9 @@
 {
   "checks": {
     "browser-extension-build": {
-      "command": "cd extensions/browser && npm install --ignore-scripts --no-package-lock --no-audit --no-fund --silent && out=$(mktemp -d)/provider.js && npx --no-install esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2024 --log-level=warning --outfile=\"$out\" && cmp \"$out\" io.github.darylcecile.maestro/provider.js && ! grep -nE '^[[:space:]]*import[[:space:]]|require\\(' io.github.darylcecile.maestro/provider.js && shasum -a 256 io.github.darylcecile.maestro/provider.js",
+      "command": "cd extensions/browser && out=$(mktemp -d) && trap 'rm -rf \"$out\"' EXIT && npm run build -- --log-level=warning --outfile=\"$out/provider.js\" --metafile=\"$out/meta.json\" && cmp \"$out/provider.js\" io.github.darylcecile.maestro/provider.js && node ../../.groundwork/scripts/browser-extension/verify-bundle.mjs \"$out/provider.js\" \"$out/meta.json\" && shasum -a 256 io.github.darylcecile.maestro/provider.js",
       "expect": "The committed provider.js is exactly the build of src/, contains no imports, and its SHA-256 is printed for the Maestro pin.",
-      "paths": ["extensions/browser/**"],
+      "paths": ["extensions/browser/**", "sdk/maestro-extensions-0.1.0.tgz", ".groundwork/scripts/browser-extension/verify-bundle.mjs"],
       "covers": ["browser-extension-provider"]
     },
     "browser-extension-page": {

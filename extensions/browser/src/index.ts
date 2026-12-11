@@ -1,5 +1,6 @@
 import type { BrowserRuntime, Host, InputEvent, Modifier, PickSelection, PluginTool, WebSurfaceProvider } from './host-api'
 import { pageSource, pickerSource, type PageMethod } from './page'
+import { ui } from './surface'
 
 export const instructions = `This task's embedded browser is where the user reviews your work and gives feedback. It is not a harness for your own testing or QA.
 Use browser_open to show the user what they should review, such as the page you changed.
@@ -176,10 +177,7 @@ export const surfaces: Record<'browser', WebSurfaceProvider> = {
   browser: { picker: pickerSource, describePick },
 }
 
-/** Maestro draws the whole browser surface from this one host WebView node; the package ships no UI code. */
 export const runtime: BrowserRuntime = {
   rpc: {},
-  ui: {
-    render: () => ({ version: 1, root: 'browser', elements: { browser: { type: 'WebView', props: { resourceId: 'browser' } } } }),
-  },
+  ui,
 }

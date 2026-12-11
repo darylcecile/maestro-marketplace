@@ -14,11 +14,10 @@ This is an extension contract v3 package. It ships only its provider; Maestro dr
 
 - `plugin.json` declares one surface: `{ "id": "default", "title": "Design", "icon": "palette" }`. It declares no
   renderer module, stylesheet or frame.
-- `runtime.ui.render` returns a one-element spec whose root is Maestro's host Designer specialist:
-
-  ```json
-  { "version": 1, "root": "designer", "elements": { "designer": { "type": "Designer", "props": { "protocol": 1 } } } }
-  ```
+- `src/surface.tsx` authors the `default` surface in TSX with `@maestro/extensions`:
+  `function DesignSurface() { return <Designer protocol={1} /> }`, passed to `defineSurfaces`. The result is
+  `runtime.ui`, which renders a one-element spec whose root node is Maestro's host Designer specialist
+  (`type: "Designer"`, `props: { protocol: 1 }`). The SDK generates the element IDs.
 
 - The specialist (canvas, inspector, toolbars, pan and zoom, pins, import and export) and the sandboxed artboard frame
   are built into Maestro (`src/renderer/extensions/designer/`). Artboard HTML is design content shown inside that
@@ -41,4 +40,6 @@ npm test        # domain tests
 npm run build   # provider bundle, then bundle checks
 ```
 
-Output: `io.github.darylcecile.maestro/provider.js` (no-import provider bundle).
+Output: `io.github.darylcecile.maestro/provider.js` (no-import provider bundle). Vite compiles TSX with the automatic
+JSX runtime and bundles React and `@maestro/extensions` (from the vendored `../../sdk/maestro-extensions-0.1.0.tgz`)
+into it.

@@ -4,6 +4,13 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": { "build": "esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2024 --outfile=io.github.darylcecile.maestro/provider.js" },
-  "devDependencies": { "esbuild": "0.28.2" }
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=neutral --format=esm --target=es2024 --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=io.github.darylcecile.maestro/provider.js"
+  },
+  "devDependencies": {
+    "@maestro/extensions": "file:../../sdk/maestro-extensions-0.1.0.tgz",
+    "@types/react": "19.3.3",
+    "esbuild": "0.28.2",
+    "react": "19.3.1"
+  }
 }

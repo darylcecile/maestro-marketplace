@@ -27,6 +27,12 @@ Finish all package implementations and builds before running the shared check:
 groundwork verify catalog pine-extension-delivery
 ```
 
+For Designer source or SDK changes, install its declared dependencies with `npm ci --ignore-scripts` in `plugins/designer` and prepare its provider with `npm run build`. Include `designer-package` in the verification batch: it runs `npm run check`, `npm test` and the actual `npm run build`, checks the provider against the prepared bytes, and prints its SHA-256. Browser's equivalent build comparison is `browser-extension-build`.
+
+Designer tests use the installed TypeScript compiler to emit TS/TSX and rewrite relative import extensions into a temporary directory, then run the existing Node test suite. The directory remains under package `node_modules` for normal dependency resolution and is removed after the run. Node's built-in TypeScript stripping alone does not support TSX.
+
+`extension-sdk-consumer` installs the repository's SDK archive into a fresh consumer under the run's evidence directory. It checks public declarations with strict TypeScript and automatic TSX, confirms one React instance, bundles only installed consumer dependencies, and executes that bundle plus the prepared Designer/Browser providers through data URLs. It records the archive/provider hashes and bundler input/output metadata. This uses no sibling SDK source checkout or app instance.
+
 `pine-extension-delivery` reads all four prospective package trees through Git's tracked and non-ignored untracked file lists. It checks each expected v2/v3 provider declaration, named-surface presence and absence of a renderer on v3, required builds/docs/licences/provenance, and Maestro's downloader limits (1,000 files, 50 MiB per package, 10 MiB per file). It writes `package-pins.json` to the run's evidence directory, including API version, every installed file's SHA-256, the provider hash and the complete package hash. It collects failures across the selected packages in one pass. No app, browser or service is launched.
 
 This check does not build the packages, execute their providers, prove that all bundled imports/assets resolve, or exercise Maestro install/load/open and agent workflows. Those behaviours need the package/host checks and disposable app journeys owned by the parent implementation task. Keep their evidence separate from static delivery readiness.

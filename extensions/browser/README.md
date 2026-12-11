@@ -52,8 +52,10 @@ surface `browser` (title **Browser**, host icon `globe`) and one web view resour
   `readOnly` and stay available to read-only task runs.
 - `surfaces.browser.picker`: the source of the in-page picker function.
 - `surfaces.browser.describePick`: builds the label for a pick.
-- `runtime.ui.render`: returns Maestro's host-rendered spec for the `browser`
-  surface, a single root `WebView` node with `resourceId: "browser"`.
+- `runtime.ui`: built by `defineSurfaces` from `@maestro/extensions` in
+  [src/surface.tsx](src/surface.tsx), where the `browser` surface is the TSX
+  component `<WebView resourceId="browser" />`. It renders Maestro's
+  host-rendered spec, a single root `WebView` node with `resourceId: "browser"`.
 
 Maestro draws the whole surface: the toolbar (back, forward, reload, address,
 Pick, expand, open in window or dock, close) and the native page. It owns the
@@ -63,8 +65,8 @@ supplies the narrow surface described in [src/host-api.ts](src/host-api.ts). The
 same page moves between placements without reloading, and `browser_open` shows the
 surface. Closing the browser from its toolbar or the task's Browser button discards
 the page. Page code runs in an isolated world: it reads the page DOM but not the
-page's JavaScript, and it never marks the page DOM with its own attributes. This
-package ships no UI code.
+page's JavaScript, and it never marks the page DOM with its own attributes. The
+package ships no UI code beyond that one host node.
 
 Maestro accepts only its reviewed first-party repository path and pins the exact
 SHA-256 digests of `provider.js` and the whole package. Every change requires
@@ -73,5 +75,7 @@ version 1 release continues to run that installation with its original browser
 panel until the owner uninstalls and reinstalls the package.
 
 Build with Node and `npm install --ignore-scripts && npm run build` in this
-directory (esbuild is pinned to 0.28.2). The committed distribution requires no
-installation scripts or production dependencies.
+directory (esbuild is pinned to 0.28.2). esbuild compiles TSX with the automatic
+JSX runtime and bundles React and `@maestro/extensions` (from the vendored
+`../../sdk/maestro-extensions-0.1.0.tgz`) into the provider. The committed
+distribution requires no installation scripts or production dependencies.

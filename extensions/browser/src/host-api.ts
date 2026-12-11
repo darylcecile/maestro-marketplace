@@ -1,3 +1,5 @@
+import type { defineSurfaces } from '@maestro/extensions'
+
 /** Version 3: Maestro supplies the task's browser surface and draws its UI; the package never imports host modules. */
 export interface Rect { x: number; y: number; width: number; height: number }
 
@@ -61,9 +63,8 @@ export interface WebSurfaceProvider {
   describePick(selection: PickSelection, page: { url: string; title: string }): string
 }
 
-/** Maestro's host-rendered spec: one root WebView showing the declared `browser` web view. */
-export interface BrowserUISpec { version: 1; root: 'browser'; elements: { browser: { type: 'WebView'; props: { resourceId: 'browser' } } } }
+/** Surfaces are authored in TSX with @maestro/extensions; defineSurfaces produces the host-rendered ui runtime. */
 export interface BrowserRuntime {
   rpc: Record<string, never>
-  ui: { render(surfaceId: string): BrowserUISpec }
+  ui: ReturnType<typeof defineSurfaces>
 }
