@@ -1,4 +1,4 @@
-/** Version 1: Maestro supplies the task's browser surface; the package never imports host modules. */
+/** Version 3: Maestro supplies the task's browser surface and draws its UI; the package never imports host modules. */
 export interface Rect { x: number; y: number; width: number; height: number }
 
 export interface WebState {
@@ -45,6 +45,8 @@ export interface PluginTool {
   name: string
   description: string
   permission: 'network'
+  /** The tool changes only the page, never task files or extension data. */
+  readOnly: true
   parameters: Record<string, unknown>
   execute(input: any, host: Host): Promise<unknown>
 }
@@ -57,4 +59,11 @@ export interface WebSurfaceProvider {
   /** Source of `() => Promise<PickSelection | null>`; must define globalThis.__maestroPickCancel. */
   picker: string
   describePick(selection: PickSelection, page: { url: string; title: string }): string
+}
+
+/** Maestro's host-rendered spec: one root WebView showing the declared `browser` web view. */
+export interface BrowserUISpec { version: 1; root: 'browser'; elements: { browser: { type: 'WebView'; props: { resourceId: 'browser' } } } }
+export interface BrowserRuntime {
+  rpc: Record<string, never>
+  ui: { render(surfaceId: string): BrowserUISpec }
 }

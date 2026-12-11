@@ -7,16 +7,22 @@
   "items": [
     {
       "id": "designer",
+      "path": "plugins/designer",
+      "apiVersion": 3,
+      "pineDerived": true,
       "description": "An editable HTML and image design canvas with an inspector, persistent designs, export and structured context for task agents.",
       "tags": ["design", "canvas", "html", "maestro"],
       "compatibility": {
         "supported": ["maestro-tools", "maestro-surfaces"],
         "unsupported": ["other Agent Plugins clients"],
-        "summary": "Requires Maestro's v2 extension runtime and matching reviewed package/provider pins. Owner edits use the design panel; agent tools require assignment and the relevant file permissions. Design files remain in task-scoped storage after the panel closes."
+        "summary": "Requires Maestro's v3 host-rendered surfaces and matching reviewed package/provider pins. Maestro supplies the complete Designer UI; the provider owns domain operations. Agent tools require assignment and the relevant file permissions. Design files remain in task-scoped storage after the panel closes."
       }
     },
     {
       "id": "browser-use",
+      "path": "plugins/browser-use",
+      "apiVersion": 2,
+      "pineDerived": true,
       "description": "Official browser tools for the owner's installed Chrome, Brave or Edge, connected through Maestro's browser companion and selected tab group.",
       "tags": ["browser", "web", "automation", "maestro"],
       "compatibility": {
@@ -27,12 +33,29 @@
     },
     {
       "id": "computer-use",
+      "path": "plugins/computer-use",
+      "apiVersion": 2,
+      "pineDerived": true,
       "description": "Native desktop app inspection, screenshots and input through Maestro's task-worker native UI approval.",
       "tags": ["computer-use", "desktop", "accessibility", "maestro"],
       "compatibility": {
         "supported": ["maestro-tools"],
         "unsupported": ["other Agent Plugins clients"],
         "summary": "Requires Maestro's v2 extension runtime, matching reviewed package/provider pins and host-managed native helpers. An assigned task worker must obtain native UI access for the target app. Platform permissions and helper dependencies apply; installation alone grants no desktop access."
+      }
+    },
+    {
+      "id": "maestro-browser",
+      "name": "Browser",
+      "manifestName": "browser",
+      "path": "extensions/browser",
+      "apiVersion": 3,
+      "description": "An embedded browser that task agents can open and control, with a Pick tool to attach page elements or areas to chat.",
+      "tags": ["browser", "web", "testing", "maestro"],
+      "compatibility": {
+        "supported": ["maestro-tools", "maestro-surfaces"],
+        "unsupported": ["other Agent Plugins clients"],
+        "summary": "Requires Maestro's v3 host-rendered surfaces and matching reviewed package/provider pins. Assign to an agent with network permission for task-bound browser tools. The host WebView retains navigation, Pick and the native browser session across placements; external Browser Use is separate."
       }
     }
   ]

@@ -1,7 +1,7 @@
-// Designer provider: the reviewed no-import ESM bundle Maestro loads (io.github.darylcecile.maestro, API v2).
-// Domain logic is shared by the agent tool and renderer RPC, and works with the Design view closed.
+// Designer provider: the reviewed no-import ESM bundle Maestro loads (io.github.darylcecile.maestro, API v3).
+// Domain logic is shared by the agent tool and the host Designer specialist's RPC, and works with the Design view closed.
 import { type DesignPreset, EMPTY_DESIGN, formatDesignNote, formatDesignPinsForPrompt, isDesignPreset } from "../core/design.ts";
-import type { ExtensionHost, ExtensionPin, ExtensionRuntime } from "../host/extensions.ts";
+import type { ExtensionHost, ExtensionPin, ExtensionRuntime, ExtensionUISpec } from "../host/extensions.ts";
 import { base64ToBytes, bytesToBase64, encodeUtf8 } from "./bytes.ts";
 import { contextToDesign, designOf, fromExtensionPin, setDesign } from "./state.ts";
 import {
@@ -44,7 +44,11 @@ async function requireWorkspace(host: Host, slug: string) {
 	return ws;
 }
 
+/** Maestro renders the whole Design workspace with its host Designer specialist, which calls the RPC methods below. */
+const DESIGN_SURFACE: ExtensionUISpec = { version: 1, root: "designer", elements: { designer: { type: "Designer", props: { protocol: 1 } } } };
+
 export const runtime: ExtensionRuntime = {
+	ui: { render: () => DESIGN_SURFACE },
 	rpc: {
 		"design.get": (_p, host: Host) => designOf(host),
 		"design.set": (p, host: Host) => setDesign(host, p, "owner"),

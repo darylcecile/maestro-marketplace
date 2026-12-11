@@ -41,24 +41,36 @@ in the label with the browser tools.
 ## Package and host contract
 
 `plugin.json` follows Agent Plugins 1.0.0 and declares the client extension
-`io.github.darylcecile.maestro` with API version 1, the bundled
-`io.github.darylcecile.maestro/provider.js` and one `web` surface named `browser`.
-The provider is a self-contained ES module with no imports. It exports:
+`io.github.darylcecile.maestro` with API version 3, the bundled
+`io.github.darylcecile.maestro/provider.js`, no extra capabilities, one named
+surface `browser` (title **Browser**, host icon `globe`) and one web view resource
+`browser`. The provider is a self-contained ES module with no imports. It exports:
 
 - `instructions`: working guidance for the agent.
-- `tools`: the tool definitions above, all requiring the `network` permission.
+- `tools`: the tool definitions above, all requiring the `network` permission. They
+  change only the page, never task files or extension data, so they are marked
+  `readOnly` and stay available to read-only task runs.
 - `surfaces.browser.picker`: the source of the in-page picker function.
 - `surfaces.browser.describePick`: builds the label for a pick.
+- `runtime.ui.render`: returns Maestro's host-rendered spec for the `browser`
+  surface, a single root `WebView` node with `resourceId: "browser"`.
 
-Maestro owns the browser view, panel placement, input dispatch, screenshots and
-chat attachments, and supplies the narrow surface described in
-[src/host-api.ts](src/host-api.ts). Page code runs in an isolated world: it reads
-the page DOM but not the page's JavaScript, and it never marks the page DOM with
-its own attributes. This package ships no UI components.
+Maestro draws the whole surface: the toolbar (back, forward, reload, address,
+Pick, expand, open in window or dock, close) and the native page. It owns the
+browser view, its persistent session, placement in the side panel, the expanded
+view and its own window, input dispatch, screenshots and chat attachments, and
+supplies the narrow surface described in [src/host-api.ts](src/host-api.ts). The
+same page moves between placements without reloading, and `browser_open` shows the
+surface. Closing the browser from its toolbar or the task's Browser button discards
+the page. Page code runs in an isolated world: it reads the page DOM but not the
+page's JavaScript, and it never marks the page DOM with its own attributes. This
+package ships no UI code.
 
-Maestro accepts only its reviewed first-party repository path and pins the
-provider's exact SHA-256 digest. Every change to `provider.js` requires a matching
-pin update in Maestro.
+Maestro accepts only its reviewed first-party repository path and pins the exact
+SHA-256 digests of `provider.js` and the whole package. Every change requires
+matching pin updates in Maestro. A Maestro host that keeps an earlier reviewed
+version 1 release continues to run that installation with its original browser
+panel until the owner uninstalls and reinstalls the package.
 
 Build with Node and `npm install --ignore-scripts && npm run build` in this
 directory (esbuild is pinned to 0.28.2). The committed distribution requires no

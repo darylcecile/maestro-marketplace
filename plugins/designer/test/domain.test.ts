@@ -69,7 +69,7 @@ function fakeHost(imports: ExtensionImportFile[] = [], canWrite = true): Extensi
 		canWrite,
 		saved,
 		artifacts: { save: async ({ name }) => (saved.push(name), { name, path: `/host/.artifacts/a1/${name}`, workerPath: `/extensions/designer/.artifacts/a1/${name}` }) },
-		apiVersion: 2,
+		apiVersion: 3,
 		task: { id: "t1" },
 		extensionId: "designer",
 		signal: new AbortController().signal,
@@ -79,6 +79,7 @@ function fakeHost(imports: ExtensionImportFile[] = [], canWrite = true): Extensi
 		state: { get: async <T>(k: string) => state.get(k) as T | undefined, set: async (k, v) => void state.set(k, v) },
 		emit: (name) => void events.push(name),
 		view: { open: async () => void events.push("view.open"), close: async () => void events.push("view.close") },
+		ui: { invalidate: () => void events.push("ui.invalidate") },
 		context: {
 			get: async () => ctx,
 			set: async (c) => void (ctx = c),
@@ -160,4 +161,8 @@ test("pins keep their workspace through the host context and in the formatted po
 	assert.deepEqual([state.workspace, state.pins[0].workspace, state.pins[0].file], ["b", "a", "index.html"]);
 	const post = await runtime.formatPins!((await host.context.get()).pins, host);
 	assert.match(post, /1\. `a\/index\.html` `h1` \(`<h1>`\) {2}\n {3}Note:\n {3}> Line one {2}\n {3}> Line \\<em>two\\<\/em> \\& more/);
+});
+
+test("the Design surface renders the host Designer specialist", async () => {
+	assert.deepEqual(await runtime.ui!.render("default", fakeHost()), { version: 1, root: "designer", elements: { designer: { type: "Designer", props: { protocol: 1 } } } });
 });

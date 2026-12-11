@@ -9,9 +9,11 @@
   "keywords": ["browser", "web", "testing", "tools", "maestro"],
   "extensions": {
     "io.github.darylcecile.maestro": {
-      "apiVersion": 1,
+      "apiVersion": 3,
       "provider": "./io.github.darylcecile.maestro/provider.js",
-      "surfaces": [{ "id": "browser", "kind": "web", "title": "Browser" }]
+      "capabilities": [],
+      "surfaces": [{ "id": "browser", "title": "Browser", "icon": "globe" }],
+      "webviews": [{ "id": "browser", "title": "Browser" }]
     }
   }
 }

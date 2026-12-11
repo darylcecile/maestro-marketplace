@@ -1,4 +1,4 @@
-// Uint8Array helpers for the no-import provider and the renderer (no Buffer).
+// Uint8Array helpers for the no-import provider (no Buffer).
 const encoder = new TextEncoder();
 // ignoreBOM keeps a leading BOM in the text so re-encoding reproduces the bytes read (expected-preimage writes).
 const decoder = new TextDecoder("utf-8", { ignoreBOM: true });

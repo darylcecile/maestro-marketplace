@@ -1,22 +1,17 @@
-// Copy of Maestro src/shared/extensions.ts (extension runtime contract v2.0.3 + canWrite). Keep in sync.
-/** Version 2 of the io.github.darylcecile.maestro extension contract. */
-export const EXTENSION_API_VERSION = 2 as const
+/** Type-only subset of Maestro src/shared/extensions.ts and extension-ui.ts (extension contract v3) used by this provider. Keep in sync. */
+export const EXTENSION_API_VERSION = 3 as const
 export type ExtensionCapability = 'files' | 'dialogs' | 'render' | 'context' | 'browser' | 'desktop'
 export interface ExtensionRef { taskId: string; extensionId: string }
 export interface ExtensionManifest {
-  apiVersion: 2
+  apiVersion: 3
   provider: './io.github.darylcecile.maestro/provider.js'
   capabilities: ExtensionCapability[]
-  renderer?: {
-    entry: string
-    styles?: string[]
-    title: string
-    frames?: { id: string; entry: string; csp: string }[]
-  }
+  /** Named host-rendered contributions; `icon` names an artwork in Maestro's fixed host icon set. */
+  surfaces?: { id: string; title: string; icon?: string }[]
 }
-export interface ExtensionContribution { extensionId: string; title: string; capabilities: ExtensionCapability[] }
-export interface ExtensionSession { id: string; ref: ExtensionRef; url: string; theme?: 'dark' | 'light' }
-export interface ExtensionEvent { ref: ExtensionRef; name: string; payload: unknown }
+/** This provider renders only the root host Designer specialist; Maestro's extension-ui.ts defines every element. */
+export type ExtensionUIElement = { type: 'Designer'; props: { protocol: 1 } }
+export interface ExtensionUISpec { version: 1; root: string; elements: Record<string, ExtensionUIElement> }
 export interface ExtensionRect { x: number; y: number; width: number; height: number }
 export interface ExtensionSelection {
   source: 'canvas' | 'browser' | 'desktop'
@@ -36,7 +31,6 @@ export interface ExtensionContext {
   /** Existing task thread to receive these pins; undefined is the main draft. */
   parentId?: string
 }
-export interface ExtensionContextItem extends ExtensionContext { extensionId: string }
 export interface ExtensionFileStat { kind: 'file' | 'directory'; size: number; mtimeMs: number }
 export interface ExtensionFiles {
   /** Durable task-owned folder. Workers see the same files at workerRoot. */
@@ -59,7 +53,7 @@ export interface ExtensionDesktopRequest { command: string; args: Record<string,
 export interface ExtensionBrowserHost { request<T = unknown>(operation: string, params?: unknown): Promise<T> }
 export interface ExtensionDesktopHost { request<T = unknown>(request: ExtensionDesktopRequest): Promise<T> }
 export interface ExtensionHost {
-  readonly apiVersion: 2
+  readonly apiVersion: 3
   readonly task: { id: string; agentId?: string; runId?: string }
   readonly extensionId: string
   readonly signal: AbortSignal
@@ -72,8 +66,9 @@ export interface ExtensionHost {
   /** Provider-private bookkeeping; read-only tools may update it without file/context write authority. */
   state: { get<T>(key: string): Promise<T | undefined>; set(key: string, value: unknown): Promise<void> }
   emit(name: string, payload: unknown): void
-  /** UI events, including tool-driven open, work without a mounted renderer. */
-  view: { open(): Promise<void>; close(): Promise<void> }
+  /** UI events, including tool-driven open, work without a mounted renderer. Omitting surfaceId targets the first surface. */
+  view: { open(surfaceId?: string): Promise<void>; close(surfaceId?: string): Promise<void> }
+  ui: { invalidate(surfaceId?: string): void }
   context: {
     get(): Promise<ExtensionContext>
     set(context: ExtensionContext): Promise<void>
@@ -92,48 +87,12 @@ export interface ExtensionHost {
 }
 export interface ExtensionRuntime {
   rpc: Record<string, (params: any, host: ExtensionHost) => unknown | Promise<unknown>>
+  ui?: {
+    render(surfaceId: string, host: ExtensionHost): ExtensionUISpec | Promise<ExtensionUISpec>
+  }
   toolEnabled?(name: string, configuration: Record<string, unknown>): boolean
   /** Owns the domain context, including selection. A null result suppresses it; the host only supplies a selection fallback when this hook is absent. */
   contextNote?(host: ExtensionHost): string | null | Promise<string | null>
   /** Domain-owned pin formatting; host clears only acknowledged IDs after send acceptance. */
   formatPins?(pins: ExtensionPin[], host: ExtensionHost): string | Promise<string>
 }
-export interface ExtensionRendererContext {
-  apiVersion: 2
-  task: { id: string; agentId?: string }
-  extensionId: string
-  theme: 'dark' | 'light'
-  rpc<T = unknown>(method: string, params?: unknown): Promise<T>
-  host<T = unknown>(method: string, params?: unknown): Promise<T>
-  onEvent(name: string, listener: (payload: any) => void): () => void
-  assetUrl(path: string): string
-  frameUrl(id: string): string
-  flash(text: string, tone?: 'good' | 'bad' | 'warn' | 'muted', ms?: number): void
-  prompt(options: { title: string; value?: string; ok?: string }): Promise<string | null>
-  confirm(options: { title: string; body?: string; destructive?: boolean }): Promise<boolean>
-  chooseFolder(title?: string): Promise<string | null>
-  saveFile(options: { name: string; mime?: string; base64: string }): Promise<boolean>
-  storage: { get(key: string): string | null; set(key: string, value: string): void }
-  composer: { get(): Promise<ExtensionContext>; set(context: ExtensionContext): Promise<void>; clearPins(ids: string[]): Promise<void> }
-}
-export interface ExtensionAPI {
-  readonly popout?: ExtensionRef
-  contributions(): Promise<ExtensionContribution[]>
-  configurations(): Promise<{ extensionId: string; title: string; schema: Record<string, unknown>; values: Record<string, unknown> }[]>
-  configure(extensionId: string, values: Record<string, unknown>): Promise<void>
-  placements(): Promise<{ ref: ExtensionRef; placement: 'side' | 'expanded' | 'window' }[]>
-  setPlacement(ref: ExtensionRef, placement: 'side' | 'expanded' | 'window' | null): Promise<void>
-  focus(ref: ExtensionRef, payload: unknown): Promise<void>
-  setDraft(taskId: string, parentId?: string): Promise<void>
-  open(ref: ExtensionRef): Promise<ExtensionSession>
-  close(sessionId: string): Promise<void>
-  /** sessionId binds every renderer request to exactly one extension and task. */
-  request(sessionId: string, method: string, params?: unknown): Promise<unknown>
-  contexts(taskId: string): Promise<ExtensionContextItem[]>
-  updateContext(ref: ExtensionRef, context: ExtensionContext): Promise<void>
-  onEvent(listener: (event: ExtensionEvent) => void): () => void
-}
-/** The document transfers one MessagePort to its trusted parent. */
-export type ExtensionPortRequest = { type: 'request'; id: number; method: string; params?: unknown }
-export type ExtensionPortResponse = { type: 'response'; id: number; result?: unknown; error?: string }
-export type ExtensionPortEvent = { type: 'event'; name: string; payload: unknown }

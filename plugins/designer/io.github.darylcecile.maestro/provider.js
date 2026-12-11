@@ -1957,7 +1957,17 @@ async function requireWorkspace(host, slug) {
 	if (!ws) throw new Error(`design workspace "${slug}" not found`);
 	return ws;
 }
+/** Maestro renders the whole Design workspace with its host Designer specialist, which calls the RPC methods below. */
+var DESIGN_SURFACE = {
+	version: 1,
+	root: "designer",
+	elements: { designer: {
+		type: "Designer",
+		props: { protocol: 1 }
+	} }
+};
 var runtime = {
+	ui: { render: () => DESIGN_SURFACE },
 	rpc: {
 		"design.get": (_p, host) => designOf(host),
 		"design.set": (p, host) => setDesign(host, p, "owner"),

@@ -359,6 +359,7 @@ var tools = [
   {
     name: "browser_open",
     permission: "network",
+    readOnly: true,
     description: "Show the user this task's browser for review, optionally loading an http(s) URL. Returns the browser state.",
     parameters: schema({ url: { type: "string", minLength: 1 } }),
     execute: ({ url }, host) => surface(host).open(url)
@@ -366,6 +367,7 @@ var tools = [
   {
     name: "browser_navigate",
     permission: "network",
+    readOnly: true,
     description: "Load an http(s) URL, or go back, forward or reload. Resolves when loading finishes; failures are in state.error.",
     parameters: schema({ url: { type: "string", minLength: 1 }, action: { type: "string", enum: ["back", "forward", "reload"] } }),
     execute: (input, host) => navigate(host, input)
@@ -373,6 +375,7 @@ var tools = [
   {
     name: "browser_snapshot",
     permission: "network",
+    readOnly: true,
     description: "List visible interactive, landmark and text elements in the viewport with locator, role, accessible name, value/state and rect [x, y, width, height]. Also returns URL, title, viewport, scroll position and the focused element.",
     parameters: schema({}),
     execute: (_input, host) => inPage(host, "snapshot")
@@ -380,6 +383,7 @@ var tools = [
   {
     name: "browser_click",
     permission: "network",
+    readOnly: true,
     description: "Left-click the center of an element (scrolled into view first), or viewport coordinates x/y. Fails if the element is hidden or covered.",
     parameters: schema({ locator: locatorParam, x: coordinate, y: coordinate }),
     async execute(input, host) {
@@ -390,6 +394,7 @@ var tools = [
   {
     name: "browser_type",
     permission: "network",
+    readOnly: true,
     description: "Insert text into the focused element, or click locator first. clear replaces the existing content; submit presses Enter afterwards.",
     parameters: schema({ text: { type: "string" }, locator: locatorParam, clear: { type: "boolean" }, submit: { type: "boolean" } }, ["text"]),
     execute: (input, host) => type(host, input)
@@ -397,6 +402,7 @@ var tools = [
   {
     name: "browser_press",
     permission: "network",
+    readOnly: true,
     description: "Press one key on the focused element, e.g. Enter, Tab, Escape, Backspace, ArrowDown, PageDown or a single character, with optional modifiers.",
     parameters: schema({ key: { type: "string", minLength: 1 }, modifiers: { type: "array", items: { type: "string", enum: MODIFIERS }, uniqueItems: true } }, ["key"]),
     async execute({ key, modifiers }, host) {
@@ -407,6 +413,7 @@ var tools = [
   {
     name: "browser_scroll",
     permission: "network",
+    readOnly: true,
     description: "Scroll with the mouse wheel at an element (to scroll inside it) or the viewport center. Positive deltaY scrolls down, positive deltaX scrolls right, in CSS pixels.",
     parameters: schema({ deltaY: { type: "number" }, deltaX: { type: "number" }, locator: locatorParam }),
     execute: (input, host) => scroll(host, input)
@@ -414,6 +421,7 @@ var tools = [
   {
     name: "browser_screenshot",
     permission: "network",
+    readOnly: true,
     description: "Capture a PNG of the viewport, or of one element scrolled into view.",
     parameters: schema({ locator: locatorParam }),
     execute: (input, host) => screenshot(host, input)
@@ -443,8 +451,15 @@ function describePick(selection, page) {
 var surfaces = {
   browser: { picker: pickerSource, describePick }
 };
+var runtime = {
+  rpc: {},
+  ui: {
+    render: () => ({ version: 1, root: "browser", elements: { browser: { type: "WebView", props: { resourceId: "browser" } } } })
+  }
+};
 export {
   instructions,
+  runtime,
   surfaces,
   tools
 };

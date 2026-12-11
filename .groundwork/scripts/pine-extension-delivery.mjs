@@ -59,27 +59,36 @@ function requiredFile(files, name) {
 }
 
 function inspectPackage(item, revision) {
-  const directory = `plugins/${item.id}`
+  const directory = item.path
   const files = packageFiles(directory, revision)
   for (const name of files.keys()) {
     if (name.split('/').includes('__pycache__') || name.endsWith('.pyc')) throw new Error(`Exclude generated Python cache before preparing the package: ${name}`)
   }
   const manifest = JSON.parse(requiredFile(files, 'plugin.json').toString('utf8'))
-  if (manifest.name !== item.id) throw new Error(`plugin.json name must be ${item.id}`)
+  const manifestName = item.manifestName ?? item.id
+  if (manifest.name !== manifestName) throw new Error(`plugin.json name must be ${manifestName}`)
   for (const field of ['version', 'license']) {
     if (typeof manifest[field] !== 'string' || !manifest[field].trim()) throw new Error(`plugin.json needs ${field}`)
   }
   if (!manifest.author?.name) throw new Error('plugin.json needs author.name')
   const extension = manifest.extensions?.[namespace]
-  if (extension?.apiVersion !== 2 || extension.provider !== `./${providerPath}`) throw new Error('Missing v2 Maestro provider declaration')
+  if (extension?.apiVersion !== item.apiVersion || extension.provider !== `./${providerPath}`) throw new Error(`Missing v${item.apiVersion} Maestro provider declaration`)
+  if (item.apiVersion === 3) {
+    if (Object.hasOwn(extension, 'renderer')) throw new Error('V3 uses host-rendered surfaces and cannot declare a package renderer')
+    if (!Array.isArray(extension.surfaces) || !extension.surfaces.length) throw new Error('V3 UI packages must declare named surfaces')
+  }
   const provider = requiredFile(files, providerPath)
   requiredFile(files, 'README.md')
-  const license = requiredFile(files, 'LICENSE-PINE').toString('utf8')
-  if (!license.includes('Copyright (c) 2026 Paul Henschel') || !license.includes('Permission is hereby granted')) {
-    throw new Error('LICENSE-PINE must retain the upstream MIT notice')
+  if (item.pineDerived) {
+    const license = requiredFile(files, 'LICENSE-PINE').toString('utf8')
+    if (!license.includes('Copyright (c) 2026 Paul Henschel') || !license.includes('Permission is hereby granted')) {
+      throw new Error('LICENSE-PINE must retain the upstream MIT notice')
+    }
+    const notices = ['UPSTREAM.md', 'THIRD_PARTY_NOTICES.md'].map(name => files.get(name)?.toString('utf8') ?? '').join('\n')
+    if (!notices.includes(metadata.upstream.revision)) throw new Error('Package provenance must identify the audited Pine commit')
+  } else {
+    requiredFile(files, 'LICENSE')
   }
-  const notices = ['UPSTREAM.md', 'THIRD_PARTY_NOTICES.md'].map(name => files.get(name)?.toString('utf8') ?? '').join('\n')
-  if (!notices.includes(metadata.upstream.revision)) throw new Error('Package provenance must identify the audited Pine commit')
   if (item.id === 'browser-use') requiredFile(files, 'LICENSE-PLAYWRIGHT-MCP')
   if (extension.renderer) {
     requiredFile(files, extension.renderer.entry)
@@ -97,9 +106,9 @@ function inspectPackage(item, revision) {
   if (new Set(digests.map(file => file.path.toLowerCase())).size !== digests.length) throw new Error('Package contains case-conflicting paths')
   const packageHash = createHash('sha256')
   for (const file of digests) packageHash.update(`${file.path}\0${file.sha256}\n`)
-  const pin = { id: item.id, repository: metadata.repository, path: directory, version: manifest.version,
+  const pin = { id: item.id, repository: metadata.repository, path: directory, apiVersion: extension.apiVersion, version: manifest.version,
     providerSha256: sha256(provider), packageSha256: packageHash.digest('hex'), files: digests }
-  const entry = { id: item.id, kind: 'extension', name: item.id, description: item.description,
+  const entry = { id: item.id, kind: 'extension', name: item.name ?? item.id, description: item.description,
     author: manifest.author.name, version: manifest.version, license: manifest.license, tags: item.tags,
     audits: [], compatibility: item.compatibility }
   if (revision) {

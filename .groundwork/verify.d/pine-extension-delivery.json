@@ -2,17 +2,17 @@
   "checks": {
     "pine-extension-delivery": {
       "command": "node .groundwork/scripts/pine-extension-delivery.mjs --working-tree",
-      "expect": "All three v2 extension packages contain declared builds, required provenance and installable regular files; complete package and provider digests are recorded without publication.",
+      "expect": "Designer and Browser declare v3 named host surfaces without package renderers; headless Browser Use and Computer Use retain v2. All four contain required provider builds, docs and licences (Pine provenance for the three derived plugins, own LICENSE for Browser); complete package/provider digests and API versions are recorded without publication.",
       "kind": "constraint",
-      "paths": ["plugins/designer/**", "plugins/browser-use/**", "plugins/computer-use/**", ".groundwork/config/pine-extensions.json", ".groundwork/scripts/pine-extension-delivery.mjs"],
+      "paths": ["plugins/designer/**", "extensions/browser/**", "plugins/browser-use/**", "plugins/computer-use/**", ".groundwork/config/pine-extensions.json", ".groundwork/scripts/pine-extension-delivery.mjs"],
       "covers": ["pine-extension-delivery"],
       "artifacts": ["package-pins.json"]
     }
   },
   "behaviours": {
     "pine-extension-delivery": {
-      "description": "First-party v2 extensions have complete package-contained builds and provenance, with immutable release candidates and full package/provider digests.",
-      "paths": ["plugins/designer/**", "plugins/browser-use/**", "plugins/computer-use/**", ".groundwork/config/pine-extensions.json", ".groundwork/scripts/pine-extension-delivery.mjs"],
+      "description": "First-party Designer/Browser v3 and headless Browser Use/Computer Use v2 have complete provider builds and provenance, with explicit identities/paths, immutable release candidates and paired API/package/provider digests.",
+      "paths": ["plugins/designer/**", "extensions/browser/**", "plugins/browser-use/**", "plugins/computer-use/**", ".groundwork/config/pine-extensions.json", ".groundwork/scripts/pine-extension-delivery.mjs"],
       "entry": "node .groundwork/scripts/pine-extension-delivery.mjs --working-tree or --revision <full commit SHA>",
       "guide": ".groundwork/guides/pine-extension-delivery.md"
     }

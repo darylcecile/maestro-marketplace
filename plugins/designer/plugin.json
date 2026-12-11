@@ -16,7 +16,7 @@
   ],
   "extensions": {
     "io.github.darylcecile.maestro": {
-      "apiVersion": 2,
+      "apiVersion": 3,
       "provider": "./io.github.darylcecile.maestro/provider.js",
       "capabilities": [
         "files",
@@ -24,20 +24,13 @@
         "render",
         "context"
       ],
-      "renderer": {
-        "entry": "dist/renderer/index.js",
-        "styles": [
-          "dist/renderer/index.css"
-        ],
-        "title": "Design",
-        "frames": [
-          {
-            "id": "artboard",
-            "entry": "dist/frame/design.html",
-            "csp": "default-src 'none'; script-src 'self' blob: 'unsafe-eval'; style-src 'self' 'unsafe-inline' blob: data:; img-src data: blob:; font-src 'self' data: blob:; connect-src 'none'; media-src data: blob:; worker-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'"
-          }
-        ]
-      }
+      "surfaces": [
+        {
+          "id": "default",
+          "title": "Design",
+          "icon": "palette"
+        }
+      ]
     }
   }
 }
