@@ -1,7 +1,7 @@
 {
   "$schema": "./schema/catalog.schema.json",
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T22:00:18.777Z",
+  "updatedAt": "2026-12-11T02:49:17.213Z",
   "items": [
     {
       "id": "groundwork",
@@ -54,19 +54,19 @@
       "description": "An embedded browser that task agents can open and control, with a Pick tool to attach page elements or areas to chat.",
       "author": "Daryl Cecile",
       "version": "1.0.0",
-      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/28637ca8e6ee5f13cf2c55a251262ef510382379/extensions/browser",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/9734cdd2cc2c87040942786d9db44f3fe3c7fbf7/extensions/browser",
       "license": "MIT",
       "tags": ["browser", "web", "testing", "maestro"],
       "source": {
         "repository": "https://github.com/darylcecile/maestro-marketplace",
         "path": "extensions/browser",
-        "revision": "28637ca8e6ee5f13cf2c55a251262ef510382379"
+        "revision": "9734cdd2cc2c87040942786d9db44f3fe3c7fbf7"
       },
       "audits": [],
       "compatibility": {
         "supported": ["maestro-tools", "maestro-surfaces"],
         "unsupported": ["other Agent Plugins clients"],
-        "summary": "Maestro-only extension. Assign to an agent with network permission; its task runs get browser tools and a per-task browser panel with Pick. Maestro installs it only at its pinned provider digest."
+        "summary": "Requires Maestro's v3 host-rendered surfaces and matching reviewed package/provider pins. Assign to an agent with network permission for task-bound browser tools. The host WebView retains navigation, Pick and the native browser session across placements; external Browser Use is separate."
       }
     },
     {
@@ -193,19 +193,19 @@
       "description": "An editable HTML and image design canvas with an inspector, persistent designs, export and structured context for task agents.",
       "author": "Daryl Cecile",
       "version": "0.1.0",
-      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/b08544b7d95c050a9f02398a87d0a445114e0c9f/plugins/designer",
+      "homepage": "https://github.com/darylcecile/maestro-marketplace/tree/9734cdd2cc2c87040942786d9db44f3fe3c7fbf7/plugins/designer",
       "license": "MIT (includes MIT-licensed Pine code, Copyright (c) 2026 Paul Henschel)",
       "tags": ["design", "canvas", "html", "maestro"],
       "source": {
         "repository": "https://github.com/darylcecile/maestro-marketplace",
         "path": "plugins/designer",
-        "revision": "b08544b7d95c050a9f02398a87d0a445114e0c9f"
+        "revision": "9734cdd2cc2c87040942786d9db44f3fe3c7fbf7"
       },
       "audits": [],
       "compatibility": {
         "supported": ["maestro-tools", "maestro-surfaces"],
         "unsupported": ["other Agent Plugins clients"],
-        "summary": "Requires Maestro's v2 extension runtime and matching reviewed package/provider pins. Owner edits use the design panel; agent tools require assignment and the relevant file permissions. Design files remain in task-scoped storage after the panel closes."
+        "summary": "Requires Maestro's v3 host-rendered surfaces and matching reviewed package/provider pins. Maestro supplies the complete Designer UI; the provider owns domain operations. Agent tools require assignment and the relevant file permissions. Design files remain in task-scoped storage after the panel closes."
       }
     },
     {
